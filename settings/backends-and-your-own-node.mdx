@@ -43,6 +43,8 @@ With `Automatic`, Gerfaut asks these servers:
 | `Signet` | mempool.space, then blockstream.info, then mempool.emzy.de | mempool.space's Electrum server |
 | `Testnet 4` | mempool.space, then mempool.emzy.de | mempool.space's Electrum server |
 
+When a later version no longer offers the server you selected, Gerfaut goes back to the `Automatic` order and says so on the backend card, naming that server, until you select another one.
+
 Gerfaut moves to the next server only when one fails. The next sync starts with the server that answered.
 
 A server that was down or overloaded while another one answered moves to the end of the list for five minutes. Each new failure doubles that time, up to an hour.

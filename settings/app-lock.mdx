@@ -36,16 +36,37 @@ Lock Gerfaut so that someone at your unlocked phone or computer sees nothing of 
 
 <Tabs>
   <Tab title="Android">
-    Gerfaut asks for the secret each time you come back to it. Returning within ten minutes from a file picker, a save dialog or a share sheet that Gerfaut opened needs no secret. Select **Lock now** in **Settings** > **Security** to lock it by hand. While a lock is set, Android keeps Gerfaut out of screenshots and shows a blank card in the recent apps, or the calculator under the disguise.
+    Gerfaut asks for the secret when it opens, and again once it has been in the background for longer than [`Lock when away`](#choose-when-gerfaut-locks). Returning within ten minutes from a file picker, a save dialog or a share sheet that Gerfaut opened needs no secret. Select **Lock now** in **Settings** > **Security** to lock it by hand.
 
-    A notification still names the wallet and gives the amount while a lock is set. To hide both, turn off [`Show wallet and amount`](/settings/notifications#hide-the-wallet-and-amount-on-android).
+    While a lock is set, Android keeps Gerfaut out of screenshots and shows a blank card in the recent apps, or the calculator under the disguise. A notification still names the wallet and gives the amount. To hide both, turn off [`Show wallet and amount`](/settings/notifications#hide-the-wallet-and-amount-on-android).
   </Tab>
   <Tab title="Desktop">
-    Press `Ctrl+L`, select **Lock** at the bottom of the sidebar, or select **Lock now** in **Settings** > **Security**. Otherwise Gerfaut stays unlocked until you close it.
+    Gerfaut asks for the secret when it opens, and again once you have not used it for longer than [`Lock when away`](#choose-when-gerfaut-locks). To lock it before then, press `Ctrl+L`, select **Lock** at the bottom of the sidebar, or select **Lock now** in **Settings** > **Security**.
   </Tab>
 </Tabs>
 
-On the `Locked` screen, enter the secret and select **Unlock**. After three wrong attempts, Gerfaut makes you wait five seconds, then doubles the wait at each failure, up to five minutes.
+On the `Locked` screen, enter the secret and select **Unlock**. In the mobile app, a PIN goes in on the keypad of the `Locked` screen, whose digits change places each time. After three wrong attempts, Gerfaut makes you wait five seconds, then doubles the wait at each failure, up to five minutes.
+
+## Choose when Gerfaut locks
+
+In **Settings** > **Security**, select a value under `Lock when away`: `Immediately`, `1 min`, `5 min` or `15 min`.
+
+<Tabs>
+  <Tab title="Android">
+    Gerfaut counts from the moment it leaves the screen. Unless you pick another value, it locks after `1 min`. Turning off the screen locks Gerfaut at once, whatever the value.
+  </Tab>
+  <Tab title="Desktop">
+    Gerfaut counts from your last key, click or scroll in its window, whether the window is in front or not. Unless you pick another value, it locks after `5 min`. With `Immediately`, Gerfaut locks as soon as you switch to another window, or after one minute without use while it stays in front.
+  </Tab>
+</Tabs>
+
+Gerfaut always opens locked after you close it, restart it or restart the device. Changing the clock of the device while Gerfaut is away also locks it at once.
+
+## Shuffle the PIN keypad
+
+In the mobile app, with a PIN lock, the digits on the `Locked` screen change places each time it shows and after each wrong PIN. Someone watching your hand or the smudges on the screen learns nothing about your PIN.
+
+To keep the digits in their usual order, turn off `Shuffle the keypad` in **Settings** > **Security**. With TalkBack or VoiceOver on, the digits stay in order, since the screen reader says each one aloud.
 
 ## Change or turn off the lock
 

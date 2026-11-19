@@ -98,7 +98,7 @@ With Live on, the first sync after Gerfaut opens waits up to 20 seconds for Live
     Switch that network to [your own Electrum server](#connect-your-own-electrum-server). A public Electrum server may refuse the wallet too, since each one caps the transactions it lists for one address. On signet, mempool.space's Electrum server refuses an address with more than 500.
   </Accordion>
   <Accordion title="Fix a sync that reaches another network">
-    A sync that fails with `the server is on another network` reached a server of another chain, such as the signet port of your node entered for testnet4. Check which port your node serves for this network, then enter it again.
+    A sync that fails with `the server is on another network` reached a server of another chain, such as the signet port of your node entered for testnet4. Check which port your node serves for this network, then enter it again. The [connection test](#read-the-connection-test) names the network the server follows.
   </Accordion>
 </AccordionGroup>
 
@@ -112,7 +112,7 @@ With Live on, the first sync after Gerfaut opens waits up to 20 seconds for Live
     Select **Scan** beside the field to read the QR code your node shows for its Esplora app.
   </Step>
   <Step title="Select Save backend">
-    Gerfaut uses it from the next sync.
+    Gerfaut saves it and [tests the connection](#read-the-connection-test). It uses the server from the next sync.
   </Step>
 </Steps>
 
@@ -130,9 +130,35 @@ Leave `TLS` on. Without it, anyone on the path between your device and the serve
     Enter the `Host`, such as `node.example.org` or a `.onion` address reached [through Tor](/settings/tor), and the `Port`, `50002` by default. **Scan** reads the QR code your node shows for its Electrum app and fills both.
   </Step>
   <Step title="Select Save backend">
-    If the server answers and signs its own certificate, Gerfaut shows the certificate before it saves anything. See [Certificates](/settings/certificates).
+    If the server answers and signs its own certificate, Gerfaut shows the certificate before it saves anything. See [Certificates](/settings/certificates). Once saved, Gerfaut [tests the connection](#read-the-connection-test).
   </Step>
 </Steps>
+
+## Read the connection test
+
+After each **Save backend**, Gerfaut connects to the server the way a sync does and shows the result under the button. Select **Test again** to run it once more.
+
+- **While it runs:** `Testing the connection…`. Through Tor, it can take a minute or two while Tor starts.
+- **When it works:** `Connected to`, then the server, its block height, the software an Electrum server runs, and how long the test took.
+- **When it fails:** `Could not connect to`, then the server and what to change.
+
+The backend stays saved either way, so you can save a node that is still off and test it later.
+
+<AccordionGroup>
+  <Accordion title="Fix a connection test that fails">
+    - **This name does not resolve:** Check the spelling of the host.
+    - **The server refused the connection:** Nothing listens on that port. Check the port, and that the server runs.
+    - **The server does not answer:** Check the address, and that your device can reach it: same network, VPN or firewall. For a `.onion`, check that your node is online.
+    - **Tor is not available:** Check [Tor](/settings/tor), then select **Test again**.
+    - **This port does not use TLS:** Turn `TLS` off, or use the TLS port of the server, often `50002`.
+    - **This port expects TLS:** Turn `TLS` on.
+    - **The certificate is not accepted:** Select **Save backend** again to review it. See [Certificates](/settings/certificates).
+    - **Not an Electrum server:** Something else answers on that port. Electrum often uses `50001`, or `50002` with TLS.
+    - **Not an Esplora API:** Check the URL, path included. It often ends in `/api`.
+    - **Another network:** The server follows another chain than the one you picked, such as testnet4 for signet. Enter the port your node serves for this network.
+    - **The chain does not hold up:** The server claims blocks no chain has. Use another server.
+  </Accordion>
+</AccordionGroup>
 
 ## Follow more addresses on your own node
 

@@ -3,21 +3,31 @@ name: Dependencies
 # Mintlify builds and serves the site: the repository has no package of
 # its own today, and clip-bar.js loads nothing. This scan covers any
 # lockfile it gains, against the advisories of osv.dev, on every push to
-# main, every pull request, every Monday, and on demand (Actions,
+# main and every pull request that adds or changes a lockfile or a
+# manifest (the paths below), every Monday, and on demand (Actions,
 # Dependencies, Run workflow); when the weekly run fails, GitHub notifies
-# whoever last edited the cron line below. The Mintlify CLI that ci.yml
-# runs is not checked here: it reads only this repository, in a job that
-# holds no secret.
+# whoever last edited the cron line below. Main does not require this
+# check, so a pull request it skips is not left waiting on it. The
+# Mintlify CLI that ci.yml runs is not checked here: it reads only this
+# repository, in a job that holds no secret.
 on:
   push:
     branches: [main]
+    paths: ['**/package.json', '**/package-lock.json', '**/pnpm-lock.yaml', '**/yarn.lock', '**/*.lock', osv-scanner.toml, .github/workflows/dependencies.yml]
   pull_request:
+    paths: ['**/package.json', '**/package-lock.json', '**/pnpm-lock.yaml', '**/yarn.lock', '**/*.lock', osv-scanner.toml, .github/workflows/dependencies.yml]
   schedule:
-    - cron: '23 5 * * 1'
+    - cron: '55 5 * * 1'
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# A pull request pushed again stops its previous run, which nobody will
+# merge; runs on main and manual runs always finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   osv-scanner:

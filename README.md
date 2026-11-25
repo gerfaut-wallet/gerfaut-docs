@@ -4,7 +4,7 @@ User guides for [Gerfaut](https://gerfaut-wallet.com), a watch-only bitcoin wall
 
 ## Status: public beta
 
-Gerfaut is in public beta. The pages a newcomer reads first say so. Report a mistake in these pages in the [issues](https://github.com/gerfaut-wallet/gerfaut-docs/issues) here, and a problem with an app in that app's repository ([Android](https://github.com/gerfaut-wallet/gerfaut-mobile/issues), [desktop](https://github.com/gerfaut-wallet/gerfaut-desktop/issues)).
+Gerfaut is in public beta. The pages a newcomer reads first say so. Report a mistake in these pages in the [issues](https://github.com/gerfaut-dev/gerfaut-docs/issues) here, and a problem with an app in that app's repository ([Android](https://github.com/gerfaut-dev/gerfaut-mobile/issues), [desktop](https://github.com/gerfaut-dev/gerfaut-desktop/issues)).
 
 ## Preview locally
 

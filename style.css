@@ -109,9 +109,10 @@ kbd,
 }
 
 /* Header: Guides, Changelog and Help sit in the top bar, left of the
-   theme menu, instead of a second row under it. The empty list of navbar
-   links keeps their room, the tab row leaves the flow, and Mintlify's tab
-   height variable drops to zero so the sidebar and anchors follow. */
+   theme menu, instead of a second row under it. The navbar list, which
+   holds only the Download button, keeps their room on its right, the tab
+   row leaves the flow, and Mintlify's tab height variable drops to zero
+   so the sidebar and anchors follow. */
 
 @media (min-width: 1024px) {
   :root {
@@ -119,7 +120,7 @@ kbd,
   }
 
   #navbar nav[aria-label="Main"] {
-    width: 17.5rem;
+    width: 25rem;
   }
 
   #navbar div:has(> .nav-tabs) {
@@ -128,6 +129,25 @@ kbd,
     right: 6rem;
     height: 4rem;
     padding: 0;
+  }
+}
+
+/* On a phone, Mintlify moves the Download button into the menu: it stays
+   in the top bar instead, next to search. */
+
+@media (max-width: 1023.98px) {
+  #navbar div:has(> nav[aria-label="Main"]) {
+    display: flex;
+    flex: none;
+  }
+
+  #navbar div:has(> nav[aria-label="Main"]) > :not(nav),
+  #navbar nav[aria-label="Main"] li:not(#topbar-cta-button) {
+    display: none;
+  }
+
+  #topbar-cta-button {
+    display: flex;
   }
 }
 

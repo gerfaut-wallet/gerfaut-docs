@@ -6,7 +6,7 @@ description: "Get notified when a transaction reaches the mempool and when it co
 Gerfaut posts each notification from your device, for the wallets of the network selected in **Settings** > **Network**.
 
 <Warning>
-While Live runs, your backend's operator sees your addresses, how long Gerfaut stays connected and each IP address it connects from. With the `Automatic` server, that is Blockstream on mainnet and mempool.space on signet and testnet4, unless their Electrum servers fail and Live moves to the next public server. Point Gerfaut at [your own node](/settings/backends-and-your-own-node) to keep all of it to yourself.
+While Live runs, your backend's operator sees your addresses, how long Gerfaut stays connected and each IP address it connects from. With the `Automatic` server, that is Blockstream on mainnet and mempool.space on signet and testnet4, unless their Electrum servers fail and Live moves to the next public server. [Through Tor](/settings/backends-and-your-own-node#reach-the-public-servers-through-tor) hides your IP address from them. Point Gerfaut at [your own node](/settings/backends-and-your-own-node) to keep all of it to yourself.
 </Warning>
 
 ## Turn on notifications
@@ -17,14 +17,14 @@ While Live runs, your backend's operator sees your addresses, how long Gerfaut s
 
     - **`Live`:** A connection kept open, which brings a notification within seconds.
     - **`Every 15 min`, `Every hour` or `Every 6 hours`:** Android checks in the background to save battery, sometimes later than asked.
-    - **`Off`:** Gerfaut checks only while it is open.
+    - **`Off`:** Gerfaut checks only while it is open, and tells you about a transaction only then.
 
     <Steps>
       <Step title="Select the New transactions switch">
-        Open **Settings** > **Notifications**. On Android 13 and newer, Android asks you to allow notifications the first time.
+        Open **Settings** > **Notifications**. On Android 13 and newer, Android asks you to allow notifications the first time. While `Check for transactions` is on `Off`, Gerfaut then asks `Check while Gerfaut is closed?` and offers `Live`, `Every 15 min` or `Off`.
       </Step>
-      <Step title="Select Live under Check for transactions">
-        The `Live watch` sheet says what Live costs and what your server learns. Select **Turn on Live**.
+      <Step title="Select Live">
+        Select it in the question, or under `Check for transactions` if the question did not show. The `Live watch` sheet says what Live costs and what your server learns. Select **Turn on Live**.
       </Step>
       <Step title="Let Gerfaut run in the background">
         If the sheet offers **Ask Android**, select it and allow Gerfaut to ignore battery optimisation. Live still runs if you refuse, less reliably.
@@ -77,6 +77,11 @@ With no wallet on the selected network, the Live status line reads `Off until yo
     | `Live` | Within seconds, with Gerfaut open, in the background, swiped away or after a phone restart. | Force-stopping Gerfaut, until you open it again. |
     | `Every 15 min`, `Every hour`, `Every 6 hours` | At the next background check, at the interval you picked or later, once the phone is online and its battery is not low. | Force-stopping Gerfaut, until you open it again. |
     | `Off` | When Gerfaut syncs while open, at launch or when you sync by hand. | Leaving Gerfaut. |
+
+    Under an interval, a line below `Check for transactions` reads `Last background check: 12 min ago`, or `No background check yet`. When Android holds the checks back, an amber line says why:
+
+    - **`Android rarely runs background checks for apps you seldom open.`:** Select **Fix** and let Gerfaut ignore battery optimisation.
+    - **`Battery use is restricted for Gerfaut, so background checks may not run at all.`:** Select **Open app info** and remove the battery restriction in the Android settings.
 
     Nothing arrives while the phone is off. Once it is back on, Gerfaut announces what came in meanwhile at its first check.
 
@@ -158,7 +163,7 @@ Each wallet then carries a badge:
     </Frame>
 
     <Frame caption="The wallet page adds how many addresses wait for the next sync.">
-      <img src="/images/android/wallet-live.webp" alt="The Cold storage wallet page on Android: the sync line, the Partly live badge next to 78 addresses wait for the next sync, the total balance and the Transactions tab." width="360" />
+      <img src="/images/android/wallet-live.webp" alt="The Cold storage wallet page on Android: the sync line, the Partly live badge next to 80 addresses wait for the next sync, the total balance and the Transactions tab." width="360" />
     </Frame>
   </Tab>
   <Tab title="Desktop">
@@ -203,15 +208,17 @@ Live keeps running when you leave Gerfaut, swipe it away from the recent apps or
 - **Stop:** Select **Stop** on the permanent notification to turn Live off. `Check for transactions` goes back to `Every 15 min`.
 - **Force stop:** Force-stopping Gerfaut in the Android settings ends Live until you open Gerfaut again.
 - **No wallet:** When you remove the last wallet of the selected network, Live stops with its permanent notification. Live starts again when you add a wallet.
-- **Tor:** With a `.onion` backend and the built-in Tor, the Tor client stays active for as long as Live runs, which costs battery.
+- **Tor:** With a `.onion` backend or `Through Tor`, and the built-in Tor, the Tor client stays active for as long as Live runs, which costs battery.
 - **Disguise:** Turning on the [calculator disguise](/settings/app-lock#disguise-the-app-as-a-calculator-on-android) stops Live. Select `Live` again once you [turn the disguise off](/settings/app-lock#turn-off-the-disguise).
 - **`Stopped by Android. Tap to restart.`:** Select the line to start Live again.
+- **`Live stopped`:** When Android stops Live and refuses to start it again, Gerfaut posts this one notification. Open Gerfaut to start Live again.
 - **`Battery: restricted`:** Select **Fix** to ask Android for the battery exemption again.
 
 ## Read a notification
 
 A notification reads the same on Android and desktop. It names the wallet and says what happened, such as `Received 0.01000000 BTC · pending`, then `Received 0.01000000 BTC · confirmed`.
 
+- **Selecting it on Android:** The notification opens the wallet it names, on its `Transactions` tab. While Gerfaut is locked, the wallet opens once you unlock it.
 - **Long wallet name:** A name longer than 64 characters is cut short and ends in `…`.
 - **Several transactions:** Gerfaut sends at most three notifications per wallet at once, then one that counts the rest, such as `2 more transactions`. A payment no longer coming always gets its own.
 - **A burst of notifications:** Gerfaut posts at most 20 notifications a minute. The last one reads `More transactions are coming in. Open Gerfaut to see them.` Payments no longer coming count apart, so a burst of transactions never silences one.
@@ -244,7 +251,7 @@ With `Show wallet and amount` on, anyone who sees your phone's lock screen can r
   </Step>
   <Step title="Drag one of the three widgets">
     - **Bitcoin price:** The price in your currency, from your [price source](/settings/units-and-fiat#show-the-fiat-value).
-    - **Balance:** The total of your wallets and up to four of them by name.
+    - **Balance:** The [`All wallets` total](/everyday-use/balances-and-history#read-the-total-of-all-wallets) and up to four wallets by name.
     - **Network:** The block height of the last sync.
   </Step>
 </Steps>
@@ -255,7 +262,7 @@ With `Show wallet and amount` on, anyone who sees your phone's lock screen can r
 
 The `Bitcoin price` widget says when Gerfaut fetched the price, such as `as of 09:41`. A price from an earlier day shows its date too, such as `as of Oct 03, 09:41`, or `as of Oct 03` when the widget is too narrow for the time.
 
-With CoinGecko as the price source, the widget also reads `Powered by CoinGecko`. With a `.onion` backend, it [never starts Tor](/settings/tor#route-other-requests-through-tor) for the price alone.
+With CoinGecko as the price source, the widget also reads `Powered by CoinGecko`. With a backend that goes through Tor, it [never starts Tor](/settings/tor#route-other-requests-through-tor) for the price alone.
 
 The `Balance` widget shows `•••••` until you select the `Show balances on widgets` switch in the `Widgets` card of **Settings** > **Notifications**, and while you [hide amounts](/everyday-use/balances-and-history#hide-every-amount) in Gerfaut. While an [app lock](/settings/app-lock) is set, it shows no wallet name and no amount. Gerfaut greys out the switch until you remove the lock.
 

@@ -3,7 +3,7 @@ title: "Install on Android"
 description: "Download the Gerfaut APK that matches your processor, allow the install, take the welcome tour and update Gerfaut without losing your wallets."
 ---
 
-Download the Gerfaut APK from the [GitHub release page](https://github.com/gerfaut-wallet/gerfaut-mobile/releases/latest) or the [download page](https://gerfaut-wallet.com/download). Gerfaut runs on Android 7.0 or newer.
+Download the Gerfaut APK from the [GitHub release page](https://gerfaut-wallet.com/source/mobile/releases/latest) or the [download page](https://gerfaut-wallet.com/download). Gerfaut runs on Android 7.0 or newer.
 
 <Note>
 Gerfaut is in public beta and has had little testing. Check every address and amount on your signing device before you rely on it. Report anything that looks wrong on GitHub, as [Contact](/help/contact#report-a-bug-or-suggest-a-change) explains.
@@ -61,19 +61,21 @@ Replay the tour from **Settings** > **About** > **Show the welcome tour**.
 
 ## Update Gerfaut
 
-Gerfaut asks GitHub for the latest release at most once a day while it is unlocked, starting a day after you first open it. It tells you once about each new version, and never about a pre-release.
+Gerfaut asks gerfaut-wallet.com for the latest version at most once a day while it is unlocked, starting a day after you first open it. It tells you once about each new version, and never about a pre-release.
 
 <Warning>
-The check reaches GitHub from your IP address and carries no wallet data. With a `.onion` backend, it goes [through Tor](/settings/tor#route-other-requests-through-tor) instead, and waits for Tor rather than start it.
+The check reaches gerfaut-wallet.com from your IP address and carries no wallet data. As soon as one of your backends goes through Tor, a `.onion` address or the public servers through Tor, it goes [through Tor](/settings/tor#route-other-requests-through-tor) instead. The daily check waits for Tor rather than start it.
 </Warning>
 
 <Steps>
   <Step title="Select View release">
-    A card such as `Gerfaut 0.2.0 is available` appears at the top of the home screen. **View release** opens the release page in your browser. **Later** hides the card until the next version.
+    A card such as `Gerfaut 0.2.0 is available` appears at the top of the home screen. **View release** opens the [download page](https://gerfaut-wallet.com/download#android) in your browser. **Later** hides the card until the next version.
   </Step>
   <Step title="Install the new APK">
     Download the APK for your processor and install it over the current one. Android keeps your wallets, because the same certificate signs both versions.
   </Step>
 </Steps>
 
-To check by hand, select **Check for updates** in **Settings** > **About**. A version found this way shows there, and the home screen card no longer announces it. To stop the daily check, turn off the `Check automatically` switch there.
+To check by hand, select **Check for updates** in **Settings** > **About**. A version found this way shows there, and the home screen card no longer announces it. When the check fails, **About** reads `Could not check for updates. Try again later.` To stop the daily check, turn off the `Check automatically` switch there.
+
+Version 0.1.0 asks an old GitHub address that no longer answers, so it never tells you about a new version. Install the latest version once from the [download page](https://gerfaut-wallet.com/download), over the current one, and Gerfaut tells you about the next ones.

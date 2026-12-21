@@ -29,19 +29,21 @@ Verify the address on your signing device before you share it. A compromised pho
 <Tabs>
   <Tab title="Android">
     <Frame caption="Receive shows the next unused address, its QR code and the reminder to verify it on the signing device.">
-      <img src="/images/android/receive.webp" alt="The Receive screen on Android: the QR code, the derivation path, the next unused address, Copy address and Next address, the warning and the External address list with Used pills." width="360" />
+      <img src="/images/android/receive.webp" alt="The Receive screen on Android: the QR code, the derivation path, the next unused address, Copy address, Next address and New address, the notes and the External address list with Used pills." width="360" />
     </Frame>
   </Tab>
   <Tab title="Desktop">
     <Frame caption="Receiving means sharing an address Gerfaut derived, after checking it against the signing device.">
-      <img src="/images/desktop/receive.webp" alt="The Receive page on desktop: the QR code, the next unused address at index 36 with its derivation path, the Copy address and Next address buttons, the warning to verify on a signing device, and the External and Change address tables." />
+      <img src="/images/desktop/receive.webp" alt="The Receive page on desktop: the QR code, the next unused address at index 36 with its derivation path, the Copy address, Next address and New address buttons, a note that the address may have been shown before, the warning to verify on a signing device, and the External and Change address tables." />
     </Frame>
   </Tab>
 </Tabs>
 
 ## Skip to another address
 
-Select **Next address** to skip ahead one unused address at a time, and **First unused** to come back. Skipping marks nothing as used. An address counts as used once a transaction pays it, even before it confirms.
+Select **Next address** to skip ahead one unused address at a time, and **First unused** to come back. An address counts as used once a transaction pays it, even before it confirms.
+
+Every address the page shows counts as shown, **Next address** included, and the next sync watches it. See [Avoid an address shown before](#avoid-an-address-shown-before).
 
 <Note>
 Past the gap limit, other wallet software may not see coins sent to that address. The gap limit is 20 by default. Change it in **Settings** > **Wallets**.
@@ -59,6 +61,14 @@ Past the gap limit, other wallet software may not see coins sent to that address
     </Frame>
   </Tab>
 </Tabs>
+
+## Avoid an address shown before
+
+The page opens on the first address no transaction has reached. When Gerfaut may have shown it before, a note under it reads `This address may have been shown before. Make sure it was not already used or given to someone.`
+
+That happens when Gerfaut showed the address from any button of the page, even before a restart, or when an address after it received a payment. Select **New address** to go to the first address Gerfaut has never shown.
+
+**New address** only shows with the note. When Gerfaut showed every address within 200 of the first unused one, it says so under the buttons. Use one of them, or wait for a payment to free the next ones.
 
 ## Audit the revealed addresses
 

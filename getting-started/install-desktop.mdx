@@ -3,7 +3,7 @@ title: "Install on desktop"
 description: "Download Gerfaut for Linux, macOS or Windows, get past the warning of your system, take the welcome tour and keep Gerfaut up to date."
 ---
 
-Download Gerfaut from the [GitHub release page](https://github.com/gerfaut-wallet/gerfaut-desktop/releases/latest) or the [download page](https://gerfaut-wallet.com/download). macOS warns you on the first launch and Windows when you run the installer, because Gerfaut is neither notarized by Apple nor code-signed for Windows.
+Download Gerfaut from the [GitHub release page](https://gerfaut-wallet.com/source/desktop/releases/latest) or the [download page](https://gerfaut-wallet.com/download). macOS warns you on the first launch and Windows when you run the installer, because Gerfaut is neither notarized by Apple nor code-signed for Windows.
 
 <Note>
 Gerfaut is in public beta and has had little testing. Check every address and amount on your signing device before you rely on it. Report anything that looks wrong on GitHub, as [Contact](/help/contact#report-a-bug-or-suggest-a-change) explains.
@@ -136,10 +136,10 @@ Replay the tour from **Settings** > **About** > **Show the welcome tour**.
 
 ## Update Gerfaut
 
-Gerfaut asks GitHub for the latest release at most once a day while it is unlocked, starting a day after you first open it. It tells you once about each new version, and never about a pre-release.
+Gerfaut asks gerfaut-wallet.com for the latest version at most once a day while it is unlocked, starting a day after you first open it. It tells you once about each new version, and never about a pre-release.
 
 <Warning>
-The check reaches GitHub from your IP address and carries no wallet data. With a `.onion` backend, it goes [through Tor](/settings/tor#route-other-requests-through-tor) instead, and waits for Tor rather than start it.
+The check reaches gerfaut-wallet.com from your IP address and carries no wallet data. As soon as one of your backends goes through Tor, a `.onion` address or the public servers through Tor, it goes [through Tor](/settings/tor#route-other-requests-through-tor) instead. The daily check waits for Tor rather than start it.
 </Warning>
 
 <Steps>
@@ -147,11 +147,13 @@ The check reaches GitHub from your IP address and carries no wallet data. With a
     A strip such as `Gerfaut 0.2.0 is available` appears above the page. **See the update** opens **Settings** > **About**. **Later** closes the strip until the next version.
   </Step>
   <Step title="Select the Get button">
-    The button carries the new version, such as **Get 0.2.0**, and opens the release page.
+    The button carries the new version, such as **Get 0.2.0**, and opens the [download page](https://gerfaut-wallet.com/download).
   </Step>
   <Step title="Run the new installer">
     Download the file for your system and install it over the current one. Your wallets stay in place. macOS and Windows warn you again, as on the first install.
   </Step>
 </Steps>
 
-To check by hand, select **Check for updates** in **Settings** > **About**. A version found this way shows there, and the strip no longer announces it. To stop the daily check, turn off the `Check for updates automatically` switch there.
+To check by hand, select **Check for updates** in **Settings** > **About**. A version found this way shows there, and the strip no longer announces it. When the check fails, **About** reads `Could not check for updates.` To stop the daily check, turn off the `Check for updates automatically` switch there.
+
+Version 0.1.0 asks an old GitHub address that no longer answers, so it never tells you about a new version. Install the latest version once from the [download page](https://gerfaut-wallet.com/download), over the current one, and Gerfaut tells you about the next ones.

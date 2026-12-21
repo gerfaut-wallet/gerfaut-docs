@@ -24,7 +24,7 @@ The page opens on a plain statement of the policy, such as `2 of 3 keys sign.` A
 - **Condition:** The signing keys and locks the path needs, such as `Any 2 of Key A, Key B, Key C`. Each signing key is a pill with its fingerprint.
 - **Locks:** Each timelock on a line of its own, such as `52 560 blocks after the coin arrives ≈ 1 year`. A lock at a block height or a date also says how long it still runs.
 - **State:** `Spendable now`, a countdown such as `In 1 432 blocks ≈ 10 days`, `No coins yet`, `Needs a secret`, or `Locked` until the first sync. It shows in green when the path is open now, and in amber when the path or its next coin opens in less than 30 days.
-- **Coins:** A relative lock counts per coin, even a single one, such as `0 of 1 coin unlocked · next in 12 days`. `Next coin` and a progress bar show how long the first coin to unlock still waits. Until the first sync, the count ends in `next known after the first sync`.
+- **Coins:** A relative lock counts per coin, even a single one, such as `0 of 1 coin unlocked`. A coin with no confirmation yet is counted on a line of its own, such as `1 waiting for a block`: its wait starts at its first confirmation. `Next coin` and a progress bar show how long the first coin to unlock still waits. Until the first sync, `Next coin` reads `known after the first sync`.
 
 <Tabs>
   <Tab title="Android">
@@ -49,7 +49,10 @@ The `Keys` section lists each signing key with its label, fingerprint, origin pa
 
 Open `Descriptor` to copy the descriptor, written as one `/<0;1>/*` descriptor when the wallet has a receive and a change branch. Its policy is written out below, such as `or(pk(Key A),and(pk(Key B),older(52560)))`.
 
-Gerfaut clears the descriptor from the clipboard after one minute. On desktop, a toast that starts with `Copied, but Gerfaut could not clear it` means it stays there, so clear your clipboard yourself once you have pasted it.
+Gerfaut clears the descriptor from the clipboard after one minute. On desktop, two toasts mean you have to clear it yourself once you have pasted it:
+
+- **`Copied, but Gerfaut could not clear it`:** The descriptor stays on the clipboard, because nothing will clear it.
+- **`Could not clear the clipboard. Copy something else over it.`:** The minute passed and the descriptor is still there.
 
 <Tabs>
   <Tab title="Android">

@@ -77,9 +77,9 @@ Give Gerfaut the public side of your wallet: the descriptor, extended public key
 Open **Settings** > **Wallets**. Each wallet has its own row:
 
 - **Rename:** Select **Rename**, enter the new name and select **Save name**. Selecting the wallet name at the top of its page on Android, or of its Overview on desktop, does the same.
-- **Icon:** Select **Icon**, then one of seven icons, such as `Key`, `Snowflake` or `Pin`.
+- **Icon:** Select **Icon** in the mobile app, or the icon left of the wallet name on desktop. Then pick a symbol, such as `Key` or `Snowflake`, or the drawing of a signing device under `Devices`. In the mobile app, selecting the icon next to the wallet name at the top of its page does the same.
 - **Rescan:** Read the wallet again from its first address, change included, up to the `Gap limit` at the top of the section. Raise that limit first for coins further out. Gerfaut then shows the result, such as `Rescanned · 2 new transactions`.
-- **Remove:** Stop watching the wallet once you confirm with **Remove wallet**. Nothing moves on-chain.
+- **Remove:** Stop watching the wallet once you confirm with **Remove wallet**. Nothing moves on-chain. Gerfaut deletes what it kept about the wallet on this device: its history, its settings, the [recent broadcasts](/everyday-use/broadcast-a-transaction) that touch it and, on Android, the notifications it posted for the wallet that are still in the list. On Linux, it clears the ones posted since Gerfaut started. On Windows and macOS, its notifications already in the system's list stay there until you clear them. Backup files and exports you saved stay where you saved them.
 - **Reorder:** Drag a wallet by its handle, or hold a wallet card on the Android home screen and drag it.
 - **Advanced:** Select **Advanced** under the list to pick the wallets [Live follows first](/settings/notifications#pin-the-wallets-live-follows-first) when it cannot follow every address.
 
@@ -91,7 +91,7 @@ Open **Settings** > **Wallets**. Each wallet has its own row:
   </Tab>
   <Tab title="Desktop">
     <Frame caption="Wallets are managed in one list: rescan, rename, reorder or remove, with the gap limit above.">
-      <img src="/images/desktop/settings-wallets.webp" alt="The Wallets section of the desktop settings: the gap limit field and two wallet rows, each with Icon, Rescan, Rename and Remove actions and a drag handle." />
+      <img src="/images/desktop/settings-wallets.webp" alt="The Wallets section of the desktop settings: the gap limit field and two wallet rows, each with a wallet icon, Rescan, Rename and Remove actions and a drag handle." />
     </Frame>
   </Tab>
 </Tabs>

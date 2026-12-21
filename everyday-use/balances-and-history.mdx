@@ -22,9 +22,11 @@ Open a wallet to read its balance, sync it and browse its transactions.
 
 A note replaces the amber line when the figure is not current:
 
-- **`Not synced yet.`:** The wallet never synced.
 - **`Sync failed: nothing fetched yet.`:** The first sync failed.
 - **`Sync failed: showing the last known balance.`:** A later sync failed.
+- **`Not synced yet.`:** The wallet never synced, and no sync is running.
+
+While a wallet syncs for the first time, a dash replaces its balance and `Syncing…` says why. The `Transactions` and `UTXOs` lists read `Syncing…` too. On Android, the wallet's card on the home screen and the `Balance` widget show the dash as well.
 
 <Accordion title="Read the Overview cards on desktop">
   Three links under the balance count the UTXOs and the transactions, and sum up the policy, such as `2 of 3 keys`. Each one opens the matching page. Five cards surround the balance:
@@ -36,16 +38,40 @@ A note replaces the amber line when the figure is not current:
   - **Latest activity:** The five latest transactions.
 </Accordion>
 
-## Sync a wallet
+## Read the total of all wallets
 
-Gerfaut syncs your wallets when it opens. With [notifications](/settings/notifications#check-when-notifications-arrive) on, it also syncs a wallet when Live hears a transaction on it, or at each background check on Android while Live is off.
+`All wallets` adds up every wallet of the selected network, in your display unit and with its fiat value when [fiat is on](/settings/units-and-fiat).
 
 <Tabs>
   <Tab title="Android">
-    Pull the home screen down, or select the sync button in the app bar. The line on the wallet page then reads `Synced 2 min ago · mempool.space`, or starts with `Sync failed`, with the reason below.
+    The total sits on the home screen, above the wallet cards. The [`Balance` widget](/settings/notifications#put-a-widget-on-your-android-home-screen) shows the same figure.
   </Tab>
   <Tab title="Desktop">
-    Select **Sync all** at the bottom of the sidebar to sync every wallet of the network now. The line under the title of Transactions and UTXOs then reads `Synced 2 min ago · mempool.space`, or starts with `Sync failed`. Point at a failure to read its reason, or see `Last sync` on the Overview.
+    The total sits near the bottom of the sidebar, above the Tor line. Folding the sidebar hides it, and each wallet's own balance stays on its Overview.
+  </Tab>
+</Tabs>
+
+- **Each coin once:** A coin that two wallets watch counts once.
+- **Hidden amounts:** The total becomes `•••••` with every other amount, as in [Hide every amount](#hide-every-amount).
+- **Before the first sync:** A dash stands in until one wallet has synced.
+- **Wallets still to sync:** A line such as `2 wallets not synced yet` counts the wallets the total leaves out.
+
+## Sync a wallet
+
+Gerfaut syncs your wallets when it opens, then every 10 minutes while it is open on screen and unlocked. A sync that fails is tried again 10 minutes later. With [notifications](/settings/notifications#check-when-notifications-arrive) on, it also syncs a wallet when Live hears a transaction on it, or at each background check on Android while Live is off.
+
+<Tabs>
+  <Tab title="Android">
+    Pull the home screen down, or select the sync button in the app bar. The line above your wallets then reads `Synced 2 min ago · mempool.space`. With several wallets, it dates the one synced longest ago.
+
+    The line turns amber when that sync is more than 30 minutes old, and starts with `Sync failed` when a sync fails. The wallet page has the same line for its own wallet, with the reason of a failure below.
+  </Tab>
+  <Tab title="Desktop">
+    Select **Sync all** at the bottom of the sidebar to sync every wallet of the network now. The line under it then reads `Synced 2 min ago`, on every page. With several wallets, it dates the one synced longest ago.
+
+    The line turns amber when that sync is more than 30 minutes old, and reads `Sync failed` when a sync fails. With the sidebar folded, the date moves to the tooltip of the sync button, and an amber mark on its icon flags an old or failed sync.
+
+    The line under the title of Transactions and UTXOs says the same for the open wallet, with its backend. Point at a failure there to read its reason, or see `Last sync` on the Overview.
   </Tab>
 </Tabs>
 
@@ -57,21 +83,23 @@ A sync also finds a payment to an address Gerfaut never showed, up to the gap li
 
 <Tabs>
   <Tab title="Android">
-    Select the `Transactions` tab of the wallet page. A clock marks a pending transaction, and a check mark a transaction in a block.
+    Select the `Transactions` tab of the wallet page. A clock marks a pending transaction, a filling circle its first five confirmations, and a check mark six or more.
 
     <Frame caption="The wallet page keeps the balance on top and the full history right under it.">
-      <img src="/images/android/wallet.webp" alt="A wallet page on Android with the total balance, the Transactions and UTXOs tabs with their counts, the transaction rows and the Receive button." width="360" />
+      <img src="/images/android/wallet.webp" alt="A wallet page on Android with the total balance, the Transactions and UTXOs tabs with their counts, the transaction rows with their direction, check mark, date and amount, and the Receive button." width="360" />
     </Frame>
   </Tab>
   <Tab title="Desktop">
     Select **Transactions** in the sidebar. Each row shows its status:
 
     - **`Pending`:** The transaction is not in a block yet.
-    - **`1 conf` to `5 conf`:** The number of confirmations so far.
-    - **`Confirmed`:** Six confirmations or more.
+    - **`1 conf` to `5 conf`:** The number of confirmations so far, beside a small circle that fills one sixth more with each one.
+    - **Check mark:** Six confirmations or more.
 
-    <Frame caption="Every transaction of the wallet is listed with its direction, date, status and amount.">
-      <img src="/images/desktop/transactions.webp" alt="The Transactions page on desktop, counting 301 transactions, each row with a direction, a date, a Confirmed pill and the amount in BTC." />
+    Press the up or down arrow key to move from one row to the next, and `Enter` to open the transaction.
+
+    <Frame caption="Every transaction of the wallet is listed with its status, direction, date and amount.">
+      <img src="/images/desktop/transactions.webp" alt="The Transactions page on desktop, counting 45 transactions: each row has a check mark in the Status column, then Received or Sent, the date and the amount in BTC." />
     </Frame>
   </Tab>
 </Tabs>

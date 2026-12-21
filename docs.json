@@ -12,6 +12,13 @@
     "dark": "/logo/dark.svg",
     "href": "https://gerfaut-wallet.com"
   },
+  "navbar": {
+    "primary": {
+      "type": "button",
+      "label": "Download",
+      "href": "https://gerfaut-wallet.com/download"
+    }
+  },
   "favicon": "/favicon.svg",
   "appearance": {
     "default": "light"
@@ -56,7 +63,6 @@
             "pages": [
               "getting-started/what-is-gerfaut",
               "getting-started/install-android",
-              "getting-started/iphone-app",
               "getting-started/install-desktop",
               "getting-started/verify-your-download"
             ]
@@ -169,7 +175,7 @@
   ],
   "footer": {
     "socials": {
-      "github": "https://github.com/gerfaut-wallet/gerfaut-docs"
+      "github": "https://gerfaut-wallet.com/source/docs"
     }
   },
   "integrations": {

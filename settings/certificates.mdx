@@ -10,7 +10,7 @@ Accept the certificate of your own Electrum server once, by its fingerprint. Ger
 Gerfaut opens `This server signs its own certificate` when you select **Save backend** and the server answers. Until you accept the certificate, syncs with that server fail. A `.onion` server skips this step.
 
 <Note>
-When the server does not answer, Gerfaut saves the backend with `Saved. The server did not answer, so its certificate is unchecked.` Gerfaut never asks about that certificate later. If the server signs its own, select **Save backend** again once it answers.
+When the server does not answer, Gerfaut saves the backend without asking about its certificate, and [the connection test](/settings/backends-and-your-own-node#read-the-connection-test) reads `Could not connect to`, then the server. Gerfaut never asks about that certificate later. If the server signs its own, select **Save backend** again once it answers.
 </Note>
 
 <Steps>
@@ -22,7 +22,7 @@ When the server does not answer, Gerfaut saves the backend with `Saved. The serv
     ```
   </Step>
   <Step title="Compare it with the one Gerfaut shows">
-    The two SHA-256 fingerprints must match, character for character.
+    The two SHA-256 fingerprints must match, character for character. `Why it is asked` says why no public authority vouches for the certificate, such as `expired`, `not valid yet` or `issued for a different host name`.
   </Step>
   <Step title="Select Accept and save">
     Gerfaut records the fingerprint for that host and saves the backend.

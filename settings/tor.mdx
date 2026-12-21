@@ -3,7 +3,7 @@ title: "Tor"
 description: "Reach a backend on a .onion address through the Tor client built into Gerfaut or the one already on your device, then test the route."
 ---
 
-Gerfaut reaches a backend whose address ends in `.onion` through Tor, with a Tor client built in, so a hidden service works with nothing else to install. Open **Settings** > **Network** and find the `Tor` card under the backend.
+Gerfaut reaches a backend whose address ends in `.onion` through Tor, and the public servers too with [Through Tor](/settings/backends-and-your-own-node#reach-the-public-servers-through-tor) on. A Tor client is built in, so a hidden service works with nothing else to install. Open **Settings** > **Network** and find the `Tor` card under the backend.
 
 ## Pick which Tor Gerfaut uses
 
@@ -18,9 +18,17 @@ Gerfaut reaches a backend whose address ends in `.onion` through Tor, with a Tor
     </Frame>
   </Tab>
   <Tab title="Desktop">
-    - **`Automatic`:** The Tor already running on this machine if it answers, the built-in one otherwise. This is the default.
+    - **`Automatic`:** The Tor already running on this machine if it answers and runs under your account or the system's, the built-in one otherwise. This is the default.
     - **`System Tor`:** Only the Tor on this machine, at the `SOCKS address` you enter. Empty means `127.0.0.1:9050`. The Tor Browser listens on `9150`.
     - **`Built-in`:** Only the built-in Tor.
+
+    Another account on the same computer could answer on the Tor port and see which servers Gerfaut reaches. So when a proxy answers there, `Automatic` first checks which account runs it, on Linux and Windows.
+
+    When another account runs it, or on macOS, where Gerfaut cannot tell, `Automatic` uses the built-in Tor and a note under the card says why. If that proxy is yours, select `System Tor`.
+
+    <Warning>
+    `System Tor` uses the proxy whoever runs it. When another account runs it, a note under the card reads `Another account on this computer runs this proxy. It can see which servers Gerfaut reaches.` Select `Built-in` unless you trust that account.
+    </Warning>
 
     <Frame caption="Any .onion backend goes through Tor, either the one already on the machine or the built-in one.">
       <img src="/images/desktop/settings-tor.webp" alt="The Tor card of the Network section on desktop: Automatic, System Tor and Built-in, the SOCKS address field and the Test the connection button." />
@@ -38,14 +46,14 @@ Gerfaut reaches a backend whose address ends in `.onion` through Tor, with a Tor
     The built-in Tor takes up to about a minute and a half to start the first time. Meanwhile, the card counts up in steps of ten, such as `Starting the built-in Tor… 40%`.
   </Step>
   <Step title="Read the result">
-    The card reads `Reached through the built-in Tor.` or `Reached through the system Tor.`, or says what failed. The test stops at Tor, so the next sync shows whether your node answers.
+    The card reads `Reached through the built-in Tor.` or `Reached through the system Tor.`, or says what failed. The test checks Tor and never asks your node. **Save backend** tests the node: see [Read the connection test](/settings/backends-and-your-own-node#read-the-connection-test).
   </Step>
 </Steps>
 
 <Tabs>
   <Tab title="Android">
     <Frame caption="The card shows the built-in Tor starting, then says which Tor answered.">
-      <video autoPlay muted loop playsInline preload="metadata" className="phone-video" src="/videos/settings/test-tor-android.mp4" aria-label="Testing Tor on Android: Built-in, Test the connection, Connecting, the start of the built-in Tor with its percentage, then Running through the built-in Tor and Reached through the built-in Tor." />
+      <video autoPlay muted loop playsInline preload="metadata" className="phone-video" src="/videos/settings/test-tor-android.mp4" aria-label="Testing Tor on Android: Built-in, Test the connection, Connecting, the start of the built-in Tor with its percentage, then Connections go through the built-in Tor and Reached through the built-in Tor." />
     </Frame>
   </Tab>
   <Tab title="Desktop">
@@ -55,11 +63,32 @@ Gerfaut reaches a backend whose address ends in `.onion` through Tor, with a Tor
   </Tab>
 </Tabs>
 
+## Read the Tor status
+
+Gerfaut shows whether its connections go through Tor right now. It reads what the connection does, not your setting, so a built-in Tor that still runs but carries nothing reads `Tor off`.
+
+<Tabs>
+  <Tab title="Android">
+    A pill beside the Gerfaut logo at the top of the home screen shows the state. Select it to open **Settings** > **Network**.
+  </Tab>
+  <Tab title="Desktop">
+    A row at the foot of the sidebar shows the state. Select it to open **Settings** > **Network**. With the sidebar folded, the row shows its icon alone, and its tooltip gives the state.
+  </Tab>
+</Tabs>
+
+- **`Tor on`:** The connections go through Tor.
+- **`Tor 40%` or `Connecting to Tor… 40%`:** Tor is starting, with the percentage so far. Android shows the first form and desktop the second.
+- **`Tor failed`:** Tor did not start or does not answer. The `Tor` card gives the reason.
+- **`Tor not started`:** Gerfaut needs Tor and starts it with the next sync.
+- **`Tor off`:** Your server is reached directly, without Tor.
+
+The `Tor` card says the same in a sentence, such as `Connections go through the built-in Tor.` or `Your server is reached directly, without Tor.`
+
 ## Route other requests through Tor
 
-With a `.onion` backend, Gerfaut sends these requests through Tor too, and never around it:
+With a `.onion` backend, or the public servers through Tor, Gerfaut sends these requests through Tor too, and never around it:
 
-- **Update check:** It goes through Tor as soon as one of your backends is a `.onion` address. When Tor cannot be reached, Gerfaut sends nothing. The daily check never starts Tor for itself and waits for a Tor that already runs, such as the built-in one once a sync or Live started it. Until then, it tries again each time you come back to Gerfaut on Android, and at each unlock or within the hour on desktop.
-- **Notifications:** The live connection goes to the backend itself, through Tor.
-- **Price:** The fiat value, and the price chart on desktop, go through Tor as soon as one of your backends is a `.onion` address. When Tor cannot be reached, the price line reads `Tor is not available, so no price was asked.` Amounts then show without fiat.
+- **Update check:** It goes through Tor as soon as one of your backends goes through Tor. When Tor cannot be reached, Gerfaut sends nothing. The daily check never starts Tor for itself and waits for a Tor that already runs, such as the built-in one once a sync or Live started it. Until then, it tries again each time you come back to Gerfaut on Android, and at each unlock or within the hour on desktop.
+- **Notifications:** The live connection goes through Tor, to the backend itself or to the `.onion` address of the public server.
+- **Price:** The fiat value, and the price chart on desktop, go through Tor as soon as one of your backends goes through Tor. When Tor cannot be reached, the price line reads `Tor is not available, so no price was asked.` Amounts then show without fiat.
 - **Price widget on Android:** It never starts Tor for the price alone. While Gerfaut is closed, it fetches the price only through a Tor that already runs, such as the built-in one a sync started, or Orbot under `System Tor`. Otherwise it keeps the last price, with its date.

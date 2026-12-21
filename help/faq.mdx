@@ -14,11 +14,8 @@ Short answers, each with the page that goes further.
     Gerfaut is new and has had little testing. It holds no private key, so a bug cannot move your bitcoin. A bug can still show a wrong address, amount or balance.
 
     - **Check:** Confirm every address and amount on your signing device before you rely on it.
-    - **Report:** Select **Report a problem** in **Settings** > **About** to open an issue on GitHub for anything that looks wrong. See [Contact](/help/contact#report-a-bug-or-suggest-a-change).
+    - **Report:** Select **Report a problem** in **Settings** > **About** to open an issue on GitHub for anything that looks wrong, then paste what **Copy diagnostics** copies next to it. See [Contact](/help/contact#report-a-bug-or-suggest-a-change).
     - **Spot it:** Every version numbered 0.x is a beta. **Settings** > **About** shows a `Beta` label next to the version.
-  </Accordion>
-  <Accordion title="Is there an iPhone app?">
-    Not yet. The iPhone app is built from the same code as the Android app, and its first version comes through TestFlight. It needs iOS 15 or newer and has no Live, calculator disguise, widgets or Broadcast. See [Coming to iPhone](/getting-started/iphone-app).
   </Accordion>
   <Accordion title="Which wallets can I watch?">
     Any wallet you can export as a descriptor, an extended public key or an address: single-sig, multisig, Miniscript policies with timelocks, BSMS records and the export files of other wallets. See [Wallet types](/wallets/wallet-types).
@@ -40,12 +37,15 @@ Short answers, each with the page that goes further.
 
     The source is mempool.space by default. With `Automatic`, it is one of the public servers Gerfaut syncs with on mainnet. CoinGecko is the source once you select it, or once you select one of the 23 currencies only CoinGecko quotes.
 
-    With a `.onion` backend, every price request goes [through Tor](/settings/tor#route-other-requests-through-tor), and neither source sees your IP address. The widget then fetches the price only through a Tor that already runs, and otherwise keeps the last price.
+    As soon as one of your backends goes through Tor, every price request goes [through Tor](/settings/tor#route-other-requests-through-tor), and neither source sees your IP address. The widget then fetches the price only through a Tor that already runs, and otherwise keeps the last price.
 
     The fiat value is off by default. See [Units and fiat](/settings/units-and-fiat#show-the-fiat-value).
   </Accordion>
   <Accordion title="Does Gerfaut check for updates on its own?">
-    Yes, at most once a day, starting a day after you first open it, and without downloading anything. Turn the check off in **Settings** > **About**. See [Install on Android](/getting-started/install-android#update-gerfaut) or [Install on desktop](/getting-started/install-desktop#update-gerfaut).
+    Yes, at most once a day, starting a day after you first open it, and without downloading anything. It asks gerfaut-wallet.com for the latest version. Turn the check off in **Settings** > **About**. See [Install on Android](/getting-started/install-android#update-gerfaut) or [Install on desktop](/getting-started/install-desktop#update-gerfaut).
+  </Accordion>
+  <Accordion title="Where is the privacy policy?">
+    Select **Privacy policy** in **Settings** > **About**. It opens the [policy on gerfaut-wallet.com](https://gerfaut-wallet.com/privacy) in your browser, which lists every request Gerfaut sends and who receives it.
   </Accordion>
   <Accordion title="Where is my wallet list stored?">
     Encrypted on the device, with its encryption key in the credential store of the operating system. The app lock only hides the list from someone at your device. See [App lock](/settings/app-lock).

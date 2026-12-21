@@ -72,9 +72,13 @@ Nobody can recover the password. Someone who copies the file can try passwords o
   </Step>
   <Step title="Pick what to restore">
     Gerfaut ticks every wallet this device does not watch yet, and marks the others `Already watched`. If the backup holds node settings, select the `Apply node settings` switch to take its backends and gap limit, and add the certificates it accepted. A certificate you already accepted on this device stays as it is.
+
+    Under the switch, Gerfaut lists the backend of each network and the gap limit the backup would set. A backend reached without TLS reads `in the clear`. Anyone on the path to that server can then read the addresses you watch.
   </Step>
   <Step title="Select the Restore button">
     It counts the wallets, such as **Restore 2 wallets**. Gerfaut adds the wallets and syncs them.
+
+    `New address` never offers an address the device that made the backup already gave out. A wallet this device already watches moves past those addresses too. A backup made with Gerfaut 0.1.0 does not list them.
   </Step>
 </Steps>
 

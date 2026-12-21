@@ -14,6 +14,13 @@ on:
 permissions:
   contents: read
 
+# A pull request pushed again stops its previous run, which nobody will
+# merge. Every other run has a group of its own: GitHub would otherwise
+# drop a pending run on main when a newer one arrives.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   mint:
     runs-on: ubuntu-latest
@@ -35,3 +42,14 @@ jobs:
         run: npx --yes "$MINT" validate
       - name: Check the links
         run: npx --yes "$MINT" broken-links --check-anchors --check-redirects
+
+  # Every `uses:` names a commit, so a moved tag cannot change what a job
+  # runs.
+  pins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: .github/pinned-actions.sh

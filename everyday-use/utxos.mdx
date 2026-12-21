@@ -11,35 +11,45 @@ List the coins behind a balance, one unspent output per row.
   <Tab title="Android">
     Select the `UTXOs` tab of the wallet page.
 
-    <Frame caption="The UTXOs tab lists each coin with its outpoint, address and confirmation state.">
-      <img src="/images/android/utxos.webp" alt="The UTXOs tab on Android, counting 10 coins, each with an outpoint chip, an address chip, a Confirmed pill and an amount." width="360" />
+    <Frame caption="The UTXOs tab lists each coin on one row, with its status, address and amount.">
+      <img src="/images/android/utxos.webp" alt="The UTXOs tab on Android, counting 49 coins: each row has a check mark, the address cut in the middle and the amount in BTC." width="360" />
     </Frame>
   </Tab>
   <Tab title="Desktop">
     Select **UTXOs** in the sidebar.
 
-    <Frame caption="The coins behind the balance are listed one by one, with their outpoint and address.">
-      <img src="/images/desktop/utxos.webp" alt="The UTXOs page on desktop: ten rows, each with an outpoint chip, an address chip, a Confirmed pill and the amount in BTC." />
+    <Frame caption="The coins behind the balance are listed one per row, with their amount, address, outpoint and age.">
+      <img src="/images/desktop/utxos.webp" alt="The UTXOs page on desktop, counting 49 coins: each row has a check mark, the amount in BTC, the address and the outpoint cut in the middle, and the age in blocks." />
     </Frame>
   </Tab>
 </Tabs>
 
 ## Read each coin
 
-- **Outpoint:** The transaction id and the output index, as `txid:vout`. Select the chip to copy it.
-- **Address:** The address that holds the coin. Select the chip to copy it.
-- **Status:** `Pending` until the coin is in a block, then `Confirmed`.
+- **Status:** A clock until the coin is in a block, then its first confirmations, then a check mark from six confirmations.
 - **Amount:** The value of the coin.
+- **Address:** The address that holds the coin.
+- **Outpoint:** The transaction id and the output index, as `txid:vout`.
+- **Age:** `In mempool` until the coin is in a block, then its number of blocks.
 
 <Tabs>
   <Tab title="Android">
-    <Frame caption="Selecting an outpoint chip copies the whole outpoint, transaction id and output index.">
-      <video autoPlay muted loop playsInline preload="metadata" className="phone-video" src="/videos/everyday-use/copy-an-outpoint-android.mp4" aria-label="Copying an outpoint on Android: the UTXOs tab, then the outpoint chip of the first coin, which reads Copied." />
+    Select a row to open the coin. The `Unspent output` sheet shows the whole outpoint and address, each with a chip that copies it, then the status, the age and the amount.
+  </Tab>
+  <Tab title="Desktop">
+    Point at an address or an outpoint, or reach it with `Tab`, then select it to copy it. Select the **Amount** or **Age** header to sort the list.
+  </Tab>
+</Tabs>
+
+<Tabs>
+  <Tab title="Android">
+    <Frame caption="A coin opens in a sheet, whose outpoint chip copies the whole outpoint, transaction id and output index.">
+      <video autoPlay muted loop playsInline preload="metadata" className="phone-video" src="/videos/everyday-use/copy-an-outpoint-android.mp4" aria-label="Copying an outpoint on Android: the UTXOs tab, the first coin opened in its sheet, then its outpoint chip, which reads Copied." />
     </Frame>
   </Tab>
   <Tab title="Desktop">
-    <Frame caption="Selecting an outpoint chip copies the whole outpoint, transaction id and output index.">
-      <video autoPlay muted loop playsInline preload="metadata" src="/videos/everyday-use/copy-an-outpoint-desktop.mp4" aria-label="Copying an outpoint on desktop: UTXOs in the sidebar, the outpoint chip of a coin further down the list, then the Copied confirmation." />
+    <Frame caption="Selecting an outpoint copies the whole outpoint, transaction id and output index.">
+      <video autoPlay muted loop playsInline preload="metadata" src="/videos/everyday-use/copy-an-outpoint-desktop.mp4" aria-label="Copying an outpoint on desktop: UTXOs in the sidebar, the outpoint of a coin further down the list with its copy icon, then the Copied confirmation." />
     </Frame>
   </Tab>
 </Tabs>

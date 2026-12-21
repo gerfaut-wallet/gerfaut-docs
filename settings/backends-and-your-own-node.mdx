@@ -17,12 +17,12 @@ In the `Network` card, select `Mainnet`, `Signet`, `Testnet 4` or `Regtest`. Ger
 <Tabs>
   <Tab title="Android">
     <Frame caption="Each network keeps its own backend: a public server, or an Esplora or Electrum instance on your own node.">
-      <img src="/images/android/settings-node.webp" alt="The Network section on Android: the network picker with Signet selected and the Backend card with Public API, My own Esplora, My own Electrum server, the Server list on Automatic and Save backend." width="360" />
+      <img src="/images/android/settings-node.webp" alt="The Network section on Android: the network picker with Signet selected and the Backend card with Public API, My own Esplora, My own Electrum server, and the Server list on Automatic with a note on how the servers are tried, above the Through Tor switch." width="360" />
     </Frame>
   </Tab>
   <Tab title="Desktop">
     <Frame caption="Each network keeps its own backend: a public server, or an Esplora or Electrum instance on your own node.">
-      <img src="/images/desktop/settings-node.webp" alt="The Network section of the desktop settings: the network picker with Signet selected, the Backend card with Public API and blockstream.info as the server, My own Esplora, My own Electrum server and Save backend." />
+      <img src="/images/desktop/settings-node.webp" alt="The Network section of the desktop settings: the network picker with Signet selected, the Backend card with Public API, the Server list on Automatic and the Through Tor switch off, My own Esplora, My own Electrum server and Save backend." />
     </Frame>
   </Tab>
 </Tabs>
@@ -30,7 +30,7 @@ In the `Network` card, select `Mainnet`, `Signet`, `Testnet 4` or `Regtest`. Ger
 ## Use the public servers
 
 <Warning>
-The operator of each public server Gerfaut asks sees the addresses of your wallets and your IP address. While Live runs, it also sees how long Gerfaut stays connected.
+The operator of each public server Gerfaut asks sees the addresses of your wallets, and your IP address unless you [reach it through Tor](#reach-the-public-servers-through-tor). While Live runs, it also sees how long Gerfaut stays connected.
 </Warning>
 
 The backend card, such as `Backend · Signet`, opens on `Public API`, with nothing to set up. Under `Server`, keep `Automatic`, or select one server, such as `mempool.space`, to make it the only one Gerfaut asks on that network.
@@ -42,6 +42,8 @@ With `Automatic`, Gerfaut asks these servers:
 | `Mainnet` | mempool.space, then blockstream.info, then mempool.emzy.de | Blockstream's Electrum servers, `blockstream.info:700` first |
 | `Signet` | mempool.space, then blockstream.info, then mempool.emzy.de | mempool.space's Electrum server |
 | `Testnet 4` | mempool.space, then mempool.emzy.de | mempool.space's Electrum server |
+
+When a later version no longer offers the server you selected, Gerfaut goes back to the `Automatic` order and says so in a note under the backend card, naming that server, until you select another one.
 
 Gerfaut moves to the next server only when one fails. The next sync starts with the server that answered.
 
@@ -83,7 +85,9 @@ With Live on, the first sync after Gerfaut opens waits up to 20 seconds for Live
     Gerfaut checks each confirmation a server reports against its block, so a server cannot make up a confirmation for free. The transaction must be in that block. On mainnet, the block header must also carry the work the network asked for at that height.
 
     - **Electrum:** A confirmation in an older block, covered by the checkpoints built into Gerfaut, must also link block by block to the next checkpoint. No amount of work can forge it.
-    - **Esplora:** A confirmation rests on the work of its block alone. A confirmation in a block from the early years of bitcoin, when blocks took little work, costs a server little to forge.
+    - **Esplora:** Only a confirmation in one of the first five years of the chain must link to a checkpoint that way. A later one rests on the work of its block, and a block from the years just after, when blocks took little work, costs a server little to forge.
+    - **Height:** Work proves that a block was mined, not where it sits. On mainnet, the coinbase of a block proves its height, for the latest block of every server and for each confirmation that no checkpoint covers.
+    - **Repair:** The next server whose latest block is recent repairs a wallet that a server fooled with heights that were too high. A server far behind, with an old latest block, is refused and changes nothing in the wallet.
     - **Signet and testnet4:** Their blocks take too little work to prove anything, so Gerfaut checks only the easiest target of the network.
 
     When a proof does not hold, Gerfaut drops that server's answer and asks the next server. If no other server answers, the sync fails with a reason that mentions a `false proof of a confirmation`, which means that server lies or is broken. Try again later, or connect [your own node](#connect-your-own-electrum-server).
@@ -98,11 +102,43 @@ With Live on, the first sync after Gerfaut opens waits up to 20 seconds for Live
     Switch that network to [your own Electrum server](#connect-your-own-electrum-server). A public Electrum server may refuse the wallet too, since each one caps the transactions it lists for one address. On signet, mempool.space's Electrum server refuses an address with more than 500.
   </Accordion>
   <Accordion title="Fix a sync that reaches another network">
-    A sync that fails with `the server is on another network` reached a server of another chain, such as the signet port of your node entered for testnet4. Check which port your node serves for this network, then enter it again.
+    A sync that fails with `the server is on another network` reached a server of another chain, such as the signet port of your node entered for testnet4. Check which port your node serves for this network, then enter it again. The [connection test](#read-the-connection-test) names the network the server follows.
   </Accordion>
 </AccordionGroup>
 
+## Reach the public servers through Tor
+
+Turn on `Through Tor` to hide your IP address from the public servers. Gerfaut then asks the same operators at their `.onion` addresses, through the [Tor](/settings/tor) you picked.
+
+<Steps>
+  <Step title="Keep Server on Automatic">
+    The `Through Tor` switch shows under `Server` only with `Automatic`. A server you select yourself is always reached directly. Regtest has no public server, so Gerfaut refuses `Through Tor` there.
+  </Step>
+  <Step title="Turn on Through Tor">
+    It is off by default.
+  </Step>
+  <Step title="Select Save backend">
+    The card reads `Testing the connection through Tor. This can take a minute or two.` The built-in Tor takes up to about a minute and a half to start the first time.
+  </Step>
+</Steps>
+
+With `Through Tor` on, Gerfaut asks these servers:
+
+| Network | Syncs | Live |
+|---|---|---|
+| `Mainnet` | mempool.space, then blockstream.info, then mempool.emzy.de | Blockstream's Electrum servers |
+| `Signet` | mempool.space | mempool.space |
+| `Testnet 4` | mempool.space | mempool.space |
+
+- **Syncs, Live and broadcasts:** They follow the same order and the same rules as without Tor, through `.onion` addresses only.
+- **Price and update check:** They go through Tor too, as [Route other requests through Tor](/settings/tor#route-other-requests-through-tor) explains.
+- **When Tor cannot be reached:** Gerfaut sends nothing and never falls back to the servers above without Tor. The sync fails until Tor answers again.
+
 ## Connect your own Esplora
+
+<Warning>
+An Esplora URL that starts with `http://` travels in the clear: anything on the path between your device and the server reads the addresses you watch. Use `https://`, or a `.onion` address, which Tor already encrypts.
+</Warning>
 
 <Steps>
   <Step title="Select My own Esplora">
@@ -112,7 +148,7 @@ With Live on, the first sync after Gerfaut opens waits up to 20 seconds for Live
     Select **Scan** beside the field to read the QR code your node shows for its Esplora app.
   </Step>
   <Step title="Select Save backend">
-    Gerfaut uses it from the next sync.
+    Gerfaut saves it and [tests the connection](#read-the-connection-test). It uses the server from the next sync.
   </Step>
 </Steps>
 
@@ -129,10 +165,43 @@ Leave `TLS` on. Without it, anyone on the path between your device and the serve
   <Step title="Enter the host and the port">
     Enter the `Host`, such as `node.example.org` or a `.onion` address reached [through Tor](/settings/tor), and the `Port`, `50002` by default. **Scan** reads the QR code your node shows for its Electrum app and fills both.
   </Step>
+  <Step title="Check the TLS switch">
+    As you type, port `50001` turns `TLS` off and port `50002` turns it on, until you set it yourself. A `.onion` host on any other port turns it off, since Tor already encrypts the connection. A line under the form says why it moved, and a server you saved or scanned keeps its own setting.
+  </Step>
   <Step title="Select Save backend">
-    If the server answers and signs its own certificate, Gerfaut shows the certificate before it saves anything. See [Certificates](/settings/certificates).
+    If the server answers and signs its own certificate, Gerfaut shows the certificate before it saves anything. See [Certificates](/settings/certificates). Once saved, Gerfaut [tests the connection](#read-the-connection-test).
   </Step>
 </Steps>
+
+## Read the connection test
+
+After each **Save backend**, Gerfaut connects to the server the way a sync does and shows the result under the button. Select **Test again** to run it once more.
+
+- **While it runs:** `Testing the connection…`. Through Tor, it can take a minute or two while Tor starts. Select **Cancel** to stop it, or edit the address: the backend stays saved, but not tested.
+- **When it works:** `Connected to`, then the server, its block height, the software an Electrum server runs, and how long the test took.
+- **When it fails:** `Could not connect to`, then the server and what to change.
+
+The backend stays saved either way, so you can save a node that is still off and test it later.
+
+<AccordionGroup>
+  <Accordion title="Fix a connection test that fails">
+    - **This name does not resolve:** Check the spelling of the host.
+    - **The server refused the connection:** Nothing listens on that port. Check the port, and that the server runs.
+    - **The server does not answer:** Check the address, and that your device can reach it: same network, VPN or firewall. For a `.onion`, check that your node is online.
+    - **Tor is not available:** Check [Tor](/settings/tor), then select **Test again**.
+    - **This port does not use TLS:** Turn `TLS` off, or use the TLS port of the server, often `50002`.
+    - **This port expects TLS:** Turn `TLS` on.
+    - **This address does not use HTTPS** or **This address expects HTTPS:** For an Esplora URL, start it with `http://` or `https://` to match the server.
+    - **The server's certificate is not accepted:** Select **Save backend** again to review it. `Why it is asked` says why, such as `expired` or `issued for a different host name`. See [Certificates](/settings/certificates).
+    - **No public authority vouches for this server's certificate:** An Esplora URL over HTTPS needs a certificate a public authority signed. Use one, or reach the server through Tor.
+    - **Something answers on this port, but not an Electrum server:** Check the port. Electrum often uses `50001`, or `50002` with TLS.
+    - **Something answers at this address, but not an Esplora API:** Check the URL, path included. It often ends in `/api`.
+    - **This server follows Testnet 4, not Signet,** or another pair of networks: The server follows another chain than the one you picked. Enter the address or port your node serves for this network.
+    - **The server's chain does not hold up:** The server claims blocks no chain has. Use another server.
+
+    For one of the public servers, the advice changes, since you do not run it. Check your internet connection, or choose another public server in the `Server` list. When the answer is unexpected or the certificate is not accepted, a captive portal, firewall or proxy on your network may be answering in its place: try another network.
+  </Accordion>
+</AccordionGroup>
 
 ## Follow more addresses on your own node
 

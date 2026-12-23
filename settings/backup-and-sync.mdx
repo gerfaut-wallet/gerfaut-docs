@@ -31,7 +31,7 @@ Nobody can recover the password. Someone who copies the file can try passwords o
     Gerfaut opens `Export a backup`.
   </Step>
   <Step title="Check what goes in">
-    When all your wallets are on the selected network, `Wallets` only counts them, such as `All wallets (1)`. Otherwise, keep `All wallets (5)` or select the option of the selected network alone, such as `Signet only (3)`. Select the `Include node settings` switch to add your backend, the certificates you accepted and the gap limit.
+    When all your wallets are on the selected network, `Wallets` only counts them, such as `All wallets (1)`. Otherwise, keep `All wallets (5)` or select the option of the selected network alone, such as `Signet only (3)`. Select the `Include node settings` switch to add your backend, the certificates you accepted, the gap limit and your [timelock alerts](/settings/notifications#get-told-before-a-timelock-opens).
   </Step>
   <Step title="Pick a password">
     Enter it in `Password` and `Confirm password`, then select **Create backup**.
@@ -71,14 +71,14 @@ Nobody can recover the password. Someone who copies the file can try passwords o
     - **`This backup was made with a newer version of Gerfaut. Update Gerfaut to open it.`:** Update Gerfaut on [Android](/getting-started/install-android#update-gerfaut) or [desktop](/getting-started/install-desktop#update-gerfaut), then open the backup again.
   </Step>
   <Step title="Pick what to restore">
-    Gerfaut ticks every wallet this device does not watch yet, and marks the others `Already watched`. If the backup holds node settings, select the `Apply node settings` switch to take its backends and gap limit, and add the certificates it accepted. A certificate you already accepted on this device stays as it is.
+    Gerfaut ticks every wallet this device does not watch yet, and marks the others `Already watched`. If the backup holds node settings, select the `Apply node settings` switch to take its backends, gap limit and timelock alerts, and add the certificates it accepted. Whether this device notifies you stays as you set it here. A certificate you already accepted on this device stays as it is.
 
     Under the switch, Gerfaut lists the backend of each network and the gap limit the backup would set. A backend reached without TLS reads `in the clear`. Anyone on the path to that server can then read the addresses you watch.
   </Step>
   <Step title="Select the Restore button">
     It counts the wallets, such as **Restore 2 wallets**. Gerfaut adds the wallets and syncs them.
 
-    `New address` never offers an address the device that made the backup already gave out. A wallet this device already watches moves past those addresses too. A backup made with Gerfaut 0.1.0 does not list them.
+    `New address` never offers an address the device that made the backup already gave out. A wallet this device already watches moves past those addresses too. When it already watches every wallet of the backup, select **Update receive addresses**. A backup made with Gerfaut 0.1.0 does not list them.
   </Step>
 </Steps>
 

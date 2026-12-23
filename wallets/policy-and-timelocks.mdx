@@ -23,7 +23,7 @@ The page opens on a plain statement of the policy, such as `2 of 3 keys sign.` A
 - **Path:** `Primary`, `Recovery`, `Emergency` or `Other`. The cards come in that order, the nearest lock first within each. A second primary path reads `Primary B`, and a third timed path `Recovery 3`.
 - **Condition:** The signing keys and locks the path needs, such as `Any 2 of Key A, Key B, Key C`. Each signing key is a pill with its fingerprint.
 - **Locks:** Each timelock on a line of its own, such as `52 560 blocks after the coin arrives ≈ 1 year`. A lock at a block height or a date also says how long it still runs.
-- **State:** `Spendable now`, a countdown such as `In 1 432 blocks ≈ 10 days`, `No coins yet`, `Needs a secret`, or `Locked` until the first sync. It shows in green when the path is open now, and in amber when the path or its next coin opens in less than 30 days.
+- **State:** `Spendable now`, a countdown such as `In 1 432 blocks ≈ 10 days`, `No coins yet`, `Needs a secret`, or `Locked` until the first sync. It shows in green when the path is open now, and in amber when the path or its next coin opens in less than 30 days. You can [change that number](/settings/notifications#get-told-before-a-timelock-opens).
 - **Coins:** A relative lock counts per coin, even a single one, such as `0 of 1 coin unlocked`. A coin with no confirmation yet is counted on a line of its own, such as `1 waiting for a block`: its wait starts at its first confirmation. `Next coin` and a progress bar show how long the first coin to unlock still waits. Until the first sync, `Next coin` reads `known after the first sync`.
 
 <Tabs>
@@ -42,6 +42,10 @@ The page opens on a plain statement of the policy, such as `2 of 3 keys sign.` A
 <Note>
 Estimated durations assume one block every 10 minutes and carry `≈` or `about`. A lock set in time follows the device clock. The chain can lag that clock by up to two hours.
 </Note>
+
+## Mute a timelock alert
+
+With [timelock alerts](/settings/notifications#get-told-before-a-timelock-opens) on, a wallet with a path that opens soon says it at the top of its Policy page, such as `Recovery opens in about 12 days for 1 of 2 coins.` Select **Mute** to silence it. The page then says until when, and **Unmute** brings the alert back.
 
 ## Check the signing keys and the descriptor
 

@@ -77,3 +77,15 @@ Two cards follow: `External` for receive addresses and `Change` for the change o
 To list only the addresses no transaction has reached, turn on the `Unused addresses only` switch at the top of the page, next to the title on desktop and above the QR code on Android. The cards then keep their `Fresh` rows, and a card with none left reads `Every address in this list has been used.` The switch is off by default and applies to every wallet. Gerfaut remembers it after you close and reopen the app.
 
 A wallet that watches one address has a single `Watched address` card instead. See [Watch an address](/wallets/watch-an-address#know-what-an-address-cannot-do).
+
+## Find the reused addresses
+
+Gerfaut marks an address `Reused` once two transactions or more paid it. Anyone who knows the address can link those payments together. Your bitcoin is not at risk, and anyone can pay an old address without asking you.
+
+A note above the cards gives the number of reused addresses, change included. Select **Show them** to list only those, then **Back to the list** to come back. The same mark shows on the [coins](/everyday-use/utxos) and in the [transactions](/everyday-use/transaction-details) of the wallet.
+
+<Tip>
+Give a new address for each payment to keep the next ones apart.
+</Tip>
+
+A wallet that watches one address has no mark. A line gives the number of transactions that paid the address instead, among those Gerfaut loaded.

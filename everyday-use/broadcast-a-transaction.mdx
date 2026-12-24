@@ -78,8 +78,12 @@ The first two cautions below mean the transaction may not pay what your signing 
     - **Locktime:** The network does not accept the transaction before a later block or date.
     - **Spends a watched wallet:** The transaction spends coins of a wallet you watch, named in the caution.
   </Accordion>
-  <Accordion title="Read a refusal by the node">
-    The preview reads `The network refused this transaction.` followed by the node's own words. Gerfaut asks the next server only when one cannot be reached, so no other operator sees a refused transaction. To try another node, select another server under `Server` on the [Backend](/settings/backends-and-your-own-node#use-the-public-servers) page.
+  <Accordion title="Read a failed broadcast">
+    The preview says how far the transaction went, then gives the reason:
+
+    - **`The network refused this transaction.`:** The node's own words follow. No other server gets a transaction that a node refused. To try another node, select another server under `Server` on the [Backend](/settings/backends-and-your-own-node#use-the-public-servers) page.
+    - **`This transaction may have been sent.`:** A server may have the transaction, but none confirmed that it took it. Sync the wallet before you pay again. Broadcasting this same transaction again does no harm.
+    - **`This transaction was not sent.`:** No server got it. Check your connection, then broadcast it again.
   </Accordion>
 </AccordionGroup>
 

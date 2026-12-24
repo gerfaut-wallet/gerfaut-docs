@@ -123,7 +123,11 @@ A recovery path that opens soon is a reason to look at your wallet, for instance
   </Step>
 </Steps>
 
-Under `Paths`, select `Recovery only` to leave out the other paths with a timelock. Under `Per wallet`, give a wallet its own settings, or select `Off` to leave it out.
+Under `Paths`, select `Recovery only` to leave out the other paths with a timelock. When a policy has both locks counted from each coin and locks at a date or a block height, Gerfaut follows all its paths either way. Under `Per wallet`, give a wallet its own settings, or select `Off` to leave it out.
+
+<Note>
+Gerfaut sends no alert for a multisig that needs fewer signatures over time through a single condition, such as `thresh(3,pk(A),pk(B),pk(C),older(52560))`. Its Policy page still counts the lock down.
+</Note>
 
 <Tabs>
   <Tab title="Android">

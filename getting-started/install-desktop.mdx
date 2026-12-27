@@ -136,7 +136,7 @@ Replay the tour from **Settings** > **About** > **Show the welcome tour**.
 
 ## Update Gerfaut
 
-Gerfaut asks gerfaut-wallet.com for the latest version at most once a day while it is unlocked, starting a day after you first open it. It tells you once about each new version, and never about a pre-release.
+Gerfaut asks gerfaut-wallet.com for the latest version at most once a day while it is unlocked, starting a day after you first open it. It tells you once about each new version. Release candidates stay out unless you ask for them.
 
 <Warning>
 The check reaches gerfaut-wallet.com from your IP address and carries no wallet data. As soon as one of your backends goes through Tor, a `.onion` address or the public servers through Tor, it goes [through Tor](/settings/tor#route-other-requests-through-tor) instead. The daily check waits for Tor rather than start it.
@@ -155,5 +155,17 @@ The check reaches gerfaut-wallet.com from your IP address and carries no wallet 
 </Steps>
 
 To check by hand, select **Check for updates** in **Settings** > **About**. A version found this way shows there, and the strip no longer announces it. When the check fails, **About** reads `Could not check for updates.` To stop the daily check, turn off the `Check for updates automatically` switch there.
+
+<Accordion title="Test a release candidate">
+A release candidate is a test version, published before a release. To hear about them, turn on the `Include release candidates` switch in **Settings** > **About**. It is off by default, and the request Gerfaut sends stays the same either way.
+
+<Note>
+A release candidate can have bugs. [Export a backup](/settings/backup-and-sync) before you install one.
+</Note>
+
+The strip that names one carries the line `Release candidate, for testing.` In **About**, a button such as **Get 0.2.0-rc.1** opens the page of that version on GitHub. Download the file for your system and install it over the current one.
+
+The release that follows reaches you like any other version, even with the switch off. Turn the switch off to stop hearing about the next candidates.
+</Accordion>
 
 Version 0.1.0 asks an old GitHub address that no longer answers, so it never tells you about a new version. Install the latest version once from the [download page](https://gerfaut-wallet.com/download), over the current one, and Gerfaut tells you about the next ones.

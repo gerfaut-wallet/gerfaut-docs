@@ -49,7 +49,7 @@ The `Keys` section lists each signing key with its label, fingerprint, origin pa
 
 Open `Descriptor` to copy the descriptor, written as one `/<0;1>/*` descriptor when the wallet has a receive and a change branch. Its policy is written out below, such as `or(pk(Key A),and(pk(Key B),older(52560)))`.
 
-Gerfaut clears the descriptor from the clipboard after one minute. On desktop, two toasts mean you have to clear it yourself once you have pasted it:
+Gerfaut clears the descriptor from the clipboard after one minute. On Android, if you are in another app by then, Gerfaut clears it when you come back. On desktop, two toasts mean you have to clear it yourself once you have pasted it:
 
 - **`Copied, but Gerfaut could not clear it`:** The descriptor stays on the clipboard, because nothing will clear it.
 - **`Could not clear the clipboard. Copy something else over it.`:** The minute passed and the descriptor is still there.

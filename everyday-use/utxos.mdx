@@ -37,7 +37,7 @@ List the coins behind a balance, one unspent output per row.
     Select a row to open the coin. The `Unspent output` sheet shows the amount, the status and the age, then the whole outpoint and address, each with a chip that copies it.
   </Tab>
   <Tab title="Desktop">
-    Point at an address or an outpoint, or reach it with `Tab`, then select it to copy it. Select the **Amount** or **Age** header to sort the list.
+    Point at an address or an outpoint, or reach it with `Tab`, then select it to copy it. Select the **Amount** or **Age** header to sort the list. While amounts are hidden, **Amount** does not sort.
   </Tab>
 </Tabs>
 
@@ -53,6 +53,21 @@ List the coins behind a balance, one unspent output per row.
     </Frame>
   </Tab>
 </Tabs>
+
+## See when a path can spend a coin
+
+On a wallet with a recovery path, each coin says when that path can spend it.
+
+<Tabs>
+  <Tab title="Android">
+    A line under the address reads `Recovery in about 142 days`, then `Recovery open`. The sheet of the coin repeats it under `Policy`.
+  </Tab>
+  <Tab title="Desktop">
+    The last column carries the name of the path, such as `Recovery`. It reads `In 142 days`, then `Unlocked`.
+  </Tab>
+</Tabs>
+
+The words turn amber when the path is [near its opening](/settings/notifications#get-told-before-a-timelock-opens), orange for the last days, and green once it can spend the coin. A coin that is not in a block yet shows the whole wait, such as `After 1 year`. See [Read a policy](/wallets/policy-and-timelocks) for the path itself.
 
 <Tip>
 The list is read-only. Gerfaut never builds a transaction, so it has no coin selection, no freezing and no labels.

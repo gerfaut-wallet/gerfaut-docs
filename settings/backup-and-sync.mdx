@@ -71,14 +71,20 @@ Nobody can recover the password. Someone who copies the file can try passwords o
     - **`This backup was made with a newer version of Gerfaut. Update Gerfaut to open it.`:** Update Gerfaut on [Android](/getting-started/install-android#update-gerfaut) or [desktop](/getting-started/install-desktop#update-gerfaut), then open the backup again.
   </Step>
   <Step title="Pick what to restore">
-    Gerfaut ticks every wallet this device does not watch yet, and marks the others `Already watched`. If the backup holds node settings, select the `Apply node settings` switch to take its backends, gap limit and timelock alerts, and add the certificates it accepted. Whether this device notifies you stays as you set it here. A certificate you already accepted on this device stays as it is.
+    Gerfaut ticks every wallet this device does not watch yet, and marks the others `Already watched`. A line says where the receive addresses of a wallet resume, such as `Its receive addresses go on after index 9.`
 
-    Under the switch, Gerfaut lists the backend of each network and the gap limit the backup would set. A backend reached without TLS reads `in the clear`. Anyone on the path to that server can then read the addresses you watch.
+    If the backup holds node settings, select the `Apply node settings` switch to take its backends, gap limit and timelock alerts, and add the certificates it accepted. Whether this device notifies you stays as you set it here. A certificate you already accepted on this device stays as it is.
+
+    Under the switch, Gerfaut lists the backend of each network and the gap limit the backup would set. Three marks call for a second look:
+
+    - **`in the clear`:** The server is reached without TLS. Anyone on the path to it can read the addresses you watch.
+    - **`without Tor`:** This network goes through Tor today and would stop.
+    - **`own node`:** Live sends far more addresses to that server. Apply these settings only if you run it.
   </Step>
   <Step title="Select the Restore button">
     It counts the wallets, such as **Restore 2 wallets**. Gerfaut adds the wallets and syncs them.
 
-    `New address` never offers an address the device that made the backup already gave out. A wallet this device already watches moves past those addresses too. When it already watches every wallet of the backup, select **Update receive addresses**. A backup made with Gerfaut 0.1.0 does not list them.
+    `New address` never offers an address the device that made the backup already gave out. A wallet this device already watches moves past those addresses too. When it already watches every wallet of the backup and one of them is behind, select **Update receive addresses**. The confirmation then reads `Travel moved up to index 9`. A backup made with Gerfaut 0.1.0 does not list them.
   </Step>
 </Steps>
 

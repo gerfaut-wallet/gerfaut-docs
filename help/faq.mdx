@@ -24,7 +24,7 @@ Short answers, each with the page that goes further.
     Yes, if the device or its companion software exports the public side of the wallet as text, a file or a QR code. See [Add a wallet](/wallets/add-a-wallet).
   </Accordion>
   <Accordion title="Does Gerfaut notify me while it is closed?">
-    Yes on Android, once you turn on `New transactions` in **Settings** > **Notifications**, then select `Live` or an interval under `Check in the background`. Both keep running after you leave Gerfaut, until you force-stop it. On desktop, Gerfaut notifies you only while it runs, minimised or locked included. See [Check when notifications arrive](/settings/notifications#check-when-notifications-arrive).
+    Yes on Android, once you turn on `New transactions` in **Settings** > **Notifications**, then select `Live` or an interval under `Check in the background`. Both keep running after you leave Gerfaut, until you force-stop it. On desktop, Gerfaut notifies you only while it runs, minimised or locked included. The same goes for the [timelock alerts](/settings/notifications#get-told-before-a-timelock-opens). See [Check when notifications arrive](/settings/notifications#check-when-notifications-arrive).
   </Accordion>
   <Accordion title="What does the public server see?">
     The addresses of your wallets and your IP address. While Live runs, it also sees how long Gerfaut stays connected. Point Gerfaut at your own node to keep all of it to yourself. See [Backend](/settings/backends-and-your-own-node).
@@ -35,7 +35,7 @@ Short answers, each with the page that goes further.
     - **Fiat value on:** Once a minute while Gerfaut is open. The desktop Overview also asks for the price history of the range it shows.
     - **Android `Bitcoin price` widget placed:** Once a minute while Gerfaut is open, and about every 15 minutes in the background, even with the fiat value off.
 
-    Gerfaut asks mempool.space first, then mempool.emzy.de if it does not answer. With `Automatic`, both are among the public servers Gerfaut syncs with on mainnet.
+    Gerfaut asks mempool.space first, then mempool.emzy.de if mempool.space does not answer or if its price is more than two hours old. With `Automatic`, both are among the public servers Gerfaut syncs with on mainnet.
 
     They quote seven currencies: EUR, USD, GBP, CHF, JPY, CAD and AUD. For the 23 others, Gerfaut converts the price in US dollars at the daily rate from Frankfurter, which it asks at most twice a day. The desktop chart also asks Frankfurter for the past rates of your currency.
 

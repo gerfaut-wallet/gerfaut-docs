@@ -20,7 +20,7 @@ Each price source sees your IP address when Gerfaut asks it. The request carries
     Amounts gain a second line with their fiat value, except the inputs, the outputs and the fee of a transaction. The fiat value is off by default.
   </Step>
   <Step title="Select the currency">
-    `Currency` lists 30 currencies, with EUR by default. The line under `Price source` names who gives the price of the one you select.
+    `Currency` lists 30 currencies, with EUR by default. The line under `Price source` names who gives the price of the one you select. Gerfaut refuses a price more than two hours old and asks the next source.
   </Step>
   <Step title="Check the rate">
     A line reads `1 BTC =` with the rate and the time of the last update, such as `updated 4 min ago`. When no source answers, amounts keep the last price for up to 6 hours, even after Gerfaut restarts, and the line still gives its time.

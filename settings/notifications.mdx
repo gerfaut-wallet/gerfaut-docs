@@ -1,6 +1,6 @@
 ---
 title: "Notifications"
-description: "Get notified when a transaction arrives, when it confirms, and before a timelock opens. Let Live follow every address, and add a widget."
+description: "Get notified when a transaction arrives or confirms, before a timelock opens, and when a new version is out. Let Live follow every address, and add a widget."
 ---
 
 Gerfaut posts each notification from your device, for the wallets of the network selected in **Settings** > **Network**.
@@ -149,6 +149,25 @@ Gerfaut counts from its last sync. After two days without one, it sends no timel
 </Note>
 
 To silence a wallet, open its Policy page and select **Mute**. The alert comes back at the next reminder, when the path opens, or when another coin gets near.
+
+## Hear about new versions
+
+Open **Settings** > **About** and select the `Notify me about new versions` switch. Gerfaut then notifies you once about each version, with its number and what is new. The notification says nothing about your wallets.
+
+<Tabs>
+  <Tab title="Android">
+    The notification arrives even while Gerfaut is closed. The daily check then runs in the background too, and tells gerfaut-wallet.com nothing more than while Gerfaut is open.
+
+    The switch starts on if you already had notifications from Gerfaut when you installed version 0.2.0, and off otherwise. To silence these notifications alone in the Android settings, turn off the `New versions` channel.
+
+    While Gerfaut is [disguised as a calculator](/settings/app-lock#disguise-the-app-as-a-calculator-on-android), no check goes out and no notification arrives.
+  </Tab>
+  <Tab title="Desktop">
+    The switch is on by default. The notification arrives while Gerfaut is open behind other windows or minimised, and unlocked. Nothing arrives once you close Gerfaut.
+  </Tab>
+</Tabs>
+
+Select the notification to open Gerfaut. On macOS, open Gerfaut yourself. A window then shows [what is new and the download](/getting-started/install-desktop#update-gerfaut).
 
 ## Make Live follow every address
 

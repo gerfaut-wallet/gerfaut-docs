@@ -88,7 +88,7 @@ The `Tor` card says the same in a sentence, such as `Connections go through the 
 
 With a `.onion` backend, or the public servers through Tor, Gerfaut sends these requests through Tor too, and never around it:
 
-- **Update check:** It goes through Tor as soon as one of your backends goes through Tor. When Tor cannot be reached, Gerfaut sends nothing. The daily check never starts Tor for itself and waits for a Tor that already runs, such as the built-in one once a sync or Live started it. Until then, it tries again each time you come back to Gerfaut on Android or after a background sync, and at each unlock or within the hour on desktop.
+- **Update check:** It goes through Tor as soon as one of your backends goes through Tor. When Tor cannot be reached, Gerfaut sends nothing. The daily check never starts Tor for itself and waits for a Tor that already runs, such as the built-in one once a sync or Live started it. Until then, it tries again each time you come back to Gerfaut on Android or, if its notification is on, in the background, and at each unlock or within the hour on desktop.
 - **Notifications:** The live connection goes through Tor, to the backend itself or to the `.onion` address of the public server.
 - **Price:** The fiat value, and the price chart on desktop, go through Tor as soon as one of your backends goes through Tor. When Tor cannot be reached, the price line reads `Tor is not available, so no price was asked.` Amounts then show without fiat.
 - **Price widget on Android:** It never starts Tor for the price alone. While Gerfaut is closed, it fetches the price only through a Tor that already runs, such as the built-in one a sync started, or Orbot under `System Tor`. Otherwise it keeps the last price, with its date.

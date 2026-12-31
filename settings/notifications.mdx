@@ -112,16 +112,18 @@ A recovery path that opens soon is a reason to look at your wallet, for instance
   </Step>
   <Step title="Select how Gerfaut tells you">
     - **`Notify me`:** A notification when a coin gets near the end of its timelock, at each reminder you tick, and when the path opens.
-    - **`Mark in the wallet list`:** The time left next to the wallet, such as `≈ 12 days`, then `Open`.
+    - **`Mark in the wallet list`:** A line under the wallet in the list, such as `Recovery opens in about 12 days`, then `Recovery is open`.
     - **`Move to the top of the list`:** The wallet goes first while the alert lasts. Your own order comes back afterwards.
   </Step>
   <Step title="Set how near is near">
-    Enter a number under `Near means less than`, in days or in blocks. It starts at 30 days. The Policy page and the UTXO list turn amber under the same number.
+    Enter a number under `Near means less than`, in days or in blocks. It starts at 30 days. The Policy page and the UTXO list turn amber under the same number, whether the alerts are on or off.
   </Step>
   <Step title="Tick the reminders">
     Under `Remind me again`, tick the days at which a notification comes again.
   </Step>
 </Steps>
+
+For the last stretch before a path opens, amber turns to orange, and the Policy page reads `Very soon`. That stretch is the last 7 days, or your longest ticked reminder of a week or less. When `Near means less than` is no longer than that, nothing turns orange.
 
 Under `Paths`, select `Recovery only` to leave out the other paths with a timelock. When a policy has both locks counted from each coin and locks at a date or a block height, Gerfaut follows all its paths either way. Under `Per wallet`, give a wallet its own settings, or select `Off` to leave it out.
 
@@ -138,7 +140,7 @@ Gerfaut sends no alert for a multisig that needs fewer signatures over time thro
   <Tab title="Desktop">
     Gerfaut looks after each sync and every hour while it runs, open, minimised or locked. While it is locked, the notification names neither the wallet nor the path.
 
-    With Live watch off, Gerfaut also syncs the wallets with a timelock every 12 hours.
+    With `Notify me` on, and Live watch off or unable to reach a server, Gerfaut also syncs each wallet with a timelock once its last sync is over 12 hours old.
   </Tab>
 </Tabs>
 
@@ -202,9 +204,9 @@ Each wallet then carries a badge:
 
 <Tabs>
   <Tab title="Android">
-    The badge shows on the wallet's card on the home screen and on its row in **Settings** > **Wallets**. On the wallet page, it sits under the sync line, next to a count such as `40 addresses wait for the next sync.` The permanent notification reads `Connected to your server · some addresses wait for syncs`.
+    The badge shows on the wallet's row on the home screen and in **Settings** > **Wallets**. On the wallet page, it sits under the sync line, next to a count such as `40 addresses wait for the next sync.` The permanent notification reads `Connected to your server · some addresses wait for syncs`.
 
-    <Frame caption="Each card on the home screen says how much of the wallet Live follows.">
+    <Frame caption="Each row on the home screen says how much of the wallet Live follows.">
       <img src="/images/android/home-live.webp" alt="The Android home screen with two wallet cards: Cold storage with a Partly live badge and Timelock vault with a Live badge." width="360" />
     </Frame>
 
@@ -282,7 +284,7 @@ With `Show wallet and amount` on, anyone who sees your phone's lock screen can r
 
 <Steps>
   <Step title="Open Settings > Notifications">
-    `Show wallet and amount` sits under `New transactions`. It is on by default. Gerfaut greys it out while `New transactions` is off.
+    `Show wallet and amount` sits under `New transactions`. It is on by default. Gerfaut greys it out while both `New transactions` and `Notify me`, under `Timelock alerts`, are off.
   </Step>
   <Step title="Select the Show wallet and amount switch">
     Each notification then carries the title `Gerfaut` and a line such as `New transaction · pending`, with no wallet name and no amount.

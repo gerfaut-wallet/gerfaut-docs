@@ -36,12 +36,12 @@ Lock Gerfaut so that someone at your unlocked phone or computer sees nothing of 
 
 <Tabs>
   <Tab title="Android">
-    Gerfaut asks for the secret when it opens, and again once it has been in the background for longer than [`Lock when away`](#choose-when-gerfaut-locks). Returning within ten minutes from a file picker, a save dialog or a share sheet that Gerfaut opened needs no secret. Select **Lock now** in **Settings** > **Security** to lock it by hand.
+    Gerfaut asks for the secret when it opens, and again once it has been in the background for longer than [`Lock when away`](#choose-when-gerfaut-locks). Returning within ten minutes from a file picker, a save dialog or a share sheet that Gerfaut opened needs no secret. Under the [calculator disguise](#disguise-the-app-as-a-calculator-on-android), you have one minute. Select **Lock now** in **Settings** > **Security** to lock it by hand.
 
     While a lock is set, Android keeps Gerfaut out of screenshots and shows a blank card in the recent apps, or the calculator under the disguise. A notification still names the wallet and gives the amount. To hide both, turn off [`Show wallet and amount`](/settings/notifications#hide-the-wallet-and-amount-on-android).
   </Tab>
   <Tab title="Desktop">
-    Gerfaut asks for the secret when it opens, and again once you have not used it for longer than [`Lock when away`](#choose-when-gerfaut-locks). To lock it before then, press `Ctrl+L`, select **Lock** at the bottom of the sidebar, or select **Lock now** in **Settings** > **Security**.
+    Gerfaut asks for the secret when it opens, and again once you have not used it for longer than [`Lock when away`](#choose-when-gerfaut-locks). To lock it before then, press `Ctrl+L`, select the **Lock** icon at the bottom of the sidebar, or select **Lock now** in **Settings** > **Security**.
   </Tab>
 </Tabs>
 
@@ -55,7 +55,7 @@ In **Settings** > **Security**, select a value under `Lock when away`: `Immediat
   <Tab title="Android">
     Gerfaut counts from the moment it leaves the screen. Unless you pick another value, it locks after `1 min`. On Android, turning off the screen locks Gerfaut at once, whatever the value.
 
-    With the [calculator disguise](#disguise-the-app-as-a-calculator-on-android) on, Gerfaut also locks at every trip away, whatever the value.
+    With the [calculator disguise](#disguise-the-app-as-a-calculator-on-android) on, Gerfaut also locks at every trip away, whatever the value. Only a file picker, a save dialog or a share sheet that it opened leaves you one minute.
   </Tab>
   <Tab title="Desktop">
     Gerfaut counts from your last key or click in its window, or your last mouse move or scroll over it while it has the focus. Unless you pick another value, it locks after `5 min`. With `Immediately`, Gerfaut locks as soon as you switch to another window, or after one minute without use while it stays in front.
@@ -70,7 +70,7 @@ Gerfaut always opens locked after you close it, restart it or restart the device
 
 In the mobile app, with a PIN lock, the digits on the `Locked` screen change places each time it shows and after each wrong PIN. Someone watching your hand or the smudges on the screen learns nothing about your PIN.
 
-To keep the digits in their usual order, turn off `Shuffle the keypad` in **Settings** > **Security**. With TalkBack or VoiceOver on, the digits stay in order, since the screen reader says each one aloud.
+To keep the digits in their usual order, turn off `Shuffle the keypad` in **Settings** > **Security**. With TalkBack on, the digits stay in order, since the screen reader says each one aloud.
 
 ## Change or turn off the lock
 
@@ -116,21 +116,21 @@ With the disguise on, the PIN is the only way into Gerfaut. If you forget it, on
 Turning the disguise on changes how Gerfaut tells you about transactions:
 
 - **Notifications:** Gerfaut posts none, and clears the ones already in the notification shade.
-- **Live:** If Live is on, Gerfaut turns it off and sets `Check for transactions` to `Every 15 min`. Background checks post nothing either.
+- **Live:** If Live is on, Gerfaut turns it off and sets `Check in the background` to `Every 15 min`. Background checks post nothing either.
 - **Widgets:** Gerfaut removes its widgets from your home screen.
 - **Notification history:** If you turned on Android's notification history, it still lists Gerfaut's earlier notifications under its name. Turn the history off in Android's notification settings to clear it.
 
-In **Settings** > **Notifications**, `New transactions` shows off and every notification setting stays greyed out while the disguise is on. The line under the switch says why. Once you turn the disguise off, `New transactions` is back as you left it.
+In **Settings** > **Notifications**, `New transactions` and `Notify me` show off and stay greyed out while the disguise is on. The line under `New transactions` says why. Once you turn the disguise off, both are back as you left them.
 
 <Frame caption="Under the disguise, the notification settings stay greyed out and say why.">
-  <img src="/images/android/settings-notifications-disguised.webp" alt="The Notifications screen on Android under the disguise: New transactions off and greyed out, with the line Off while the app is disguised, Show wallet and amount greyed out, Check for transactions on Every 15 min, and Widgets are off while the app is disguised." width="360" />
+  <img src="/images/android/settings-notifications-disguised.webp" alt="The Notifications screen on Android under the disguise: New transactions off and greyed out, with the line Off while the app is disguised, Show wallet and amount greyed out, Check in the background on Every 15 min, and the Timelock alerts card with Notify me off and greyed out." width="360" />
 </Frame>
 
 ## Turn off the disguise
 
 Select the `Disguise the app` switch again, or turn the app lock off. Gerfaut closes and opens again under its own name and icon, on the lock screen when an app lock is still set. It does not restore Live or the widgets on its own:
 
-- **Live:** If you used [Live](/settings/notifications#turn-on-notifications), select `Live` again under `Check for transactions` in **Settings** > **Notifications**.
+- **Live:** If you used [Live](/settings/notifications#turn-on-notifications), select `Live` again under `Check in the background` in **Settings** > **Notifications**.
 - **Widgets:** The disguise removed them from your home screen. [Add each one again](/settings/notifications#put-a-widget-on-your-android-home-screen).
 
 ## Start over after a forgotten PIN or password

@@ -12,7 +12,7 @@ Open a wallet's Policy page to see who can spend, under which condition, and whe
     On the wallet page, select **More** (the vertical dots in the app bar), then **Policy**.
   </Tab>
   <Tab title="Desktop">
-    Select **Policy** in the sidebar. The Overview also shows a digest of the policy under `Total balance`, such as `2 of 3 keys`, `Recovery in 142 days`, or `Recovery after 1 year` while the wallet holds no coin.
+    Select **Policy** in the sidebar. The Overview also shows a digest of the policy under the balance curve, such as `2 of 3 keys`, `Recovery in 142 days`, or `Recovery after 1 year` while the wallet holds no coin.
   </Tab>
 </Tabs>
 
@@ -23,25 +23,42 @@ The page opens on a plain statement of the policy, such as `2 of 3 keys sign.` A
 - **Path:** `Primary`, `Recovery`, `Emergency` or `Other`. The cards come in that order, the nearest lock first within each. A second primary path reads `Primary B`, and a third timed path `Recovery 3`.
 - **Condition:** The signing keys and locks the path needs, such as `Any 2 of Key A, Key B, Key C`. Each signing key is a pill with its fingerprint.
 - **Locks:** Each timelock on a line of its own, such as `52 560 blocks after the coin arrives ≈ 1 year`. A lock at a block height or a date also says how long it still runs.
-- **State:** `Spendable now`, a countdown such as `In 1 432 blocks ≈ 10 days`, `No coins yet`, `Needs a secret`, or `Locked` until the first sync. It shows in green when the path is open now, and in amber when the path or its next coin opens in less than 30 days.
-- **Coins:** A relative lock counts per coin, even a single one, such as `0 of 1 coin unlocked`. A coin with no confirmation yet is counted on a line of its own, such as `1 waiting for a block`: its wait starts at its first confirmation. `Next coin` and a progress bar show how long the first coin to unlock still waits. Until the first sync, `Next coin` reads `known after the first sync`.
+- **State:** `Spendable now`, a countdown such as `In 1 432 blocks ≈ 10 days`, `No coins yet`, `Needs a secret`, or `Locked` until the first sync. It shows in green when the path is open now. It turns amber when the path or its next coin opens in less than 30 days, and orange for the last 7 days. You can [change these numbers](/settings/notifications#get-told-before-a-timelock-opens).
+- **Coins:** A relative lock counts per coin, even a single one, such as `0 of 1 coin unlocked`. A coin with no confirmation yet is counted on a line of its own, such as `1 waiting for a block`: its wait starts at its first confirmation.
+
+## See when the next coin unlocks
+
+A path with a lock that counts from each coin ends on `Next coin to unlock`: the time left, such as `≈ 70 days left`, and a date, such as `Unlocks around Aug 15, 2027`. Until the first sync, it reads `Known after the first sync`.
+
+A bar shows how much of the wait is over. Its colour says how near the opening is:
+
+- **Blue:** The opening is still far off.
+- **Amber, with `Soon`:** The coin unlocks in less than 30 days, or the number you set.
+- **Orange, with `Very soon`:** The coin unlocks in the last 7 days, or at your longest reminder of a week or less.
+- **Green, with `Unlocked`:** The path can spend every coin.
+
+When moving the coins restarts the wait, an amber or orange card adds `Refresh the timelock: sweep your coins to an address of this wallet to restart the wait.` Build and sign that transaction in your own wallet software, since Gerfaut never signs. A path that waits for a fixed date or block shows the date without a bar.
 
 <Tabs>
   <Tab title="Android">
     <Frame caption="Each spending path gets a card with its signing keys, its locks and where its coins stand.">
-      <img src="/images/android/policy.webp" alt="The Policy page on Android: the summary sentence, the Primary and Recovery cards with their signing keys and timelock, the Keys list and the Descriptor disclosure." width="360" />
+      <img src="/images/android/policy.webp" alt="The Policy page on Android: the summary sentence, the Primary and Recovery cards with their signing keys and timelock, Unlocked above a full green bar on the Recovery card, then the Keys list." width="360" />
     </Frame>
   </Tab>
   <Tab title="Desktop">
     <Frame caption="Each spending path gets a card with its signing keys, its locks and where its coins stand.">
-      <img src="/images/desktop/policy.webp" alt="The Policy page on desktop for a wallet with a recovery path: the summary sentence, the Primary and Recovery cards, the Keys table and the collapsed Descriptor." />
+      <img src="/images/desktop/policy.webp" alt="The Policy page on desktop for a wallet with a recovery path: the summary sentence, the Primary and Recovery cards, Unlocked above a full green bar on the Recovery card, the Keys table and the collapsed Descriptor." />
     </Frame>
   </Tab>
 </Tabs>
 
 <Note>
-Estimated durations assume one block every 10 minutes and carry `≈` or `about`. A lock set in time follows the device clock. The chain can lag that clock by up to two hours.
+Estimated durations assume one block every 10 minutes and carry `≈` or `about`. A lock set in time opens once a block passes it. The network can take an hour or two more to accept a spend.
 </Note>
+
+## Mute a timelock alert
+
+With [timelock alerts](/settings/notifications#get-told-before-a-timelock-opens) on, a wallet with a path that opens soon says it at the top of its Policy page, such as `Recovery opens in about 12 days for 1 of 2 coins.` Select **Mute** to silence it. The page then says until when, and **Unmute** brings the alert back.
 
 ## Check the signing keys and the descriptor
 

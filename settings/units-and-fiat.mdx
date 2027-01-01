@@ -1,6 +1,6 @@
 ---
 title: "Units and fiat"
-description: "Show every amount in Gerfaut in BTC or in sats, and add its fiat value in one of 30 currencies, with the price from mempool.space or CoinGecko."
+description: "Show every amount in Gerfaut in BTC or in sats, and add its fiat value in one of 30 currencies, converted at the bitcoin price of the moment."
 ---
 
 Pick one unit for every amount, and add its fiat value if you want it. Open **Settings** > **General** and find the `Display` card.
@@ -12,7 +12,7 @@ Under `Unit`, select `BTC` (eight decimals, the default) or `sats`.
 ## Show the fiat value
 
 <Warning>
-The price source sees your IP address with each price request. The request carries no wallet data. See [what the price source sees](/help/faq#what-does-the-price-source-see) for when Gerfaut asks, and how Tor changes it.
+Each price source sees your IP address when Gerfaut asks it. The request carries no wallet data. See [what the price sources see](/help/faq#what-do-the-price-sources-see) for when Gerfaut asks, and how Tor changes it.
 </Warning>
 
 <Steps>
@@ -20,16 +20,13 @@ The price source sees your IP address with each price request. The request carri
     Amounts gain a second line with their fiat value, except the inputs, the outputs and the fee of a transaction. The fiat value is off by default.
   </Step>
   <Step title="Select the currency">
-    Under `Currency`, the seven currencies of `Every source` work with both price sources, EUR by default. The 23 others, under `CoinGecko only`, switch the source to CoinGecko with a line that says why, such as `CoinGecko is the only source that quotes INR.` Selecting one of the seven again keeps CoinGecko until you select `mempool.space`.
-  </Step>
-  <Step title="Select the price source">
-    Under `Price source`, keep `mempool.space`, the default, or select `CoinGecko`. With [`Automatic`](/settings/backends-and-your-own-node#use-the-public-servers), mempool.space is one of the public servers Gerfaut syncs with on mainnet.
+    `Currency` lists 30 currencies, with EUR by default. The line under `Price source` names who gives the price of the one you select. Gerfaut refuses a price more than two hours old and asks the next source.
   </Step>
   <Step title="Check the rate">
-    A line reads `1 BTC =` with the rate and the time of the last update, such as `updated 4 min ago`. When the source does not answer, amounts keep the last price for up to 6 hours, even after Gerfaut restarts, and the line still gives its time.
+    A line reads `1 BTC =` with the rate and the time of the last update, such as `updated 4 min ago`. When no source answers, amounts keep the last price for up to 6 hours, even after Gerfaut restarts, and the line still gives its time.
   </Step>
   <Step title="Select Try again if the price fails">
-    After a second failed request in a row, a note under the line says what happened and what to do, such as `CoinGecko is not answering. Amounts use the last price until it answers.` Select **Try again** to ask at once. When the source limits requests, the note says when Gerfaut asks again, such as `Gerfaut asks again in 3 min.`, and has no button.
+    After a second failed request in a row, a note under the line says what happened and what to do, such as `The price sources are not answering. Amounts use the last price until one answers.` Select **Try again** to ask at once. When the sources limit requests, the note says when Gerfaut asks again, such as `Gerfaut asks again in 3 min.`, and has no button.
   </Step>
 </Steps>
 
@@ -45,7 +42,5 @@ The price source sees your IP address with each price request. The request carri
     </Frame>
   </Tab>
 </Tabs>
-
-With CoinGecko as the source, `Powered by CoinGecko` shows once at the bottom of each screen with a price or a fiat amount from CoinGecko. Select it to open CoinGecko's site in your browser. The Android `Bitcoin price` widget shows it too. With mempool.space, nothing shows.
 
 A wallet on a test network, such as signet or testnet4, shows a fiat value of 0, because test coins are worth nothing.

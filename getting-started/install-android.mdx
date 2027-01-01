@@ -3,7 +3,7 @@ title: "Install on Android"
 description: "Download the Gerfaut APK that matches your processor, allow the install, take the welcome tour and update Gerfaut without losing your wallets."
 ---
 
-Download the Gerfaut APK from the [GitHub release page](https://gerfaut-wallet.com/source/mobile/releases/latest) or the [download page](https://gerfaut-wallet.com/download). Gerfaut runs on Android 7.0 or newer.
+Download the Gerfaut APK from the [download page](https://gerfaut-wallet.com/download#android). The [GitHub release page](https://gerfaut-wallet.com/source/mobile/releases/latest) has the same files. Gerfaut runs on Android 7.0 or newer.
 
 <Note>
 Gerfaut is in public beta and has had little testing. Check every address and amount on your signing device before you rely on it. Report anything that looks wrong on GitHub, as [Contact](/help/contact#report-a-bug-or-suggest-a-change) explains.
@@ -61,21 +61,43 @@ Replay the tour from **Settings** > **About** > **Show the welcome tour**.
 
 ## Update Gerfaut
 
-Gerfaut asks gerfaut-wallet.com for the latest version at most once a day while it is unlocked, starting a day after you first open it. It tells you once about each new version, and never about a pre-release.
+Gerfaut asks gerfaut-wallet.com for the latest version at most once a day, starting a day after you first open it. It tells you once about each new version. Release candidates stay out unless you ask for them.
 
 <Warning>
 The check reaches gerfaut-wallet.com from your IP address and carries no wallet data. As soon as one of your backends goes through Tor, a `.onion` address or the public servers through Tor, it goes [through Tor](/settings/tor#route-other-requests-through-tor) instead. The daily check waits for Tor rather than start it.
 </Warning>
 
 <Steps>
-  <Step title="Select View release">
-    A card such as `Gerfaut 0.2.0 is available` appears at the top of the home screen. **View release** opens the [download page](https://gerfaut-wallet.com/download#android) in your browser. **Later** hides the card until the next version.
+  <Step title="Select Download">
+    A window such as `Gerfaut 0.2.0 is available` opens on the home screen and lists what is new. **Download** gets the APK for your processor in your browser. **Verify your download** opens the page that says how to check the file. **Later** closes the window until the next version.
+
+    <Frame caption="The window lists what the new version brings. Download gets the APK for your processor.">
+      <img src="/images/android/update-window.webp" alt="The window Gerfaut 0.2.0 is available over the Gerfaut home screen on Android: five points under New in this version, the Verify your download link, then the Later and Download buttons." width="360" />
+    </Frame>
   </Step>
   <Step title="Install the new APK">
-    Download the APK for your processor and install it over the current one. Android keeps your wallets, because the same certificate signs both versions.
+    Open the file and install it over the current version. Android keeps your wallets, because the same certificate signs both versions.
   </Step>
 </Steps>
 
-To check by hand, select **Check for updates** in **Settings** > **About**. A version found this way shows there, and the home screen card no longer announces it. When the check fails, **About** reads `Could not check for updates. Try again later.` To stop the daily check, turn off the `Check automatically` switch there.
+To check by hand, select **Check for updates** in **Settings** > **About**. A version found this way shows there, and no window opens for it. A button such as **Get 0.2.0** then downloads the APK for your processor in your browser.
+
+When the check fails, **About** reads `Could not check for updates. Try again later.` To stop the daily check, turn off the `Check automatically` switch there.
+
+To hear about a new version while Gerfaut is closed, [turn on its notification](/settings/notifications#hear-about-new-versions).
+
+<Accordion title="Test a release candidate">
+A release candidate is a test version, published before a release. To hear about them, turn on the `Include release candidates` switch in **Settings** > **About**. It is off by default, and the request Gerfaut sends stays the same either way.
+
+<Note>
+A release candidate can have bugs. [Export a backup](/settings/backup-and-sync) before you install one.
+</Note>
+
+The window that names one carries the line `Release candidate, for testing.` **Download** gets its APK. Install it over the current one.
+
+In **Settings** > **About**, a button such as **Get 0.2.0-rc.1** downloads the APK for your processor directly. Install it over the current one.
+
+The release that follows reaches you like any other version, even with the switch off. Turn the switch off to stop hearing about the next candidates.
+</Accordion>
 
 Version 0.1.0 asks an old GitHub address that no longer answers, so it never tells you about a new version. Install the latest version once from the [download page](https://gerfaut-wallet.com/download), over the current one, and Gerfaut tells you about the next ones.

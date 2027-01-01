@@ -20,6 +20,8 @@ Verify the address on your signing device before you share it. A compromised pho
   </Step>
   <Step title="Check the address">
     The card reads `Next unused address · index N`, the address and its `Derivation path`, such as `m/84'/0'/0'/0/5`. A wallet that watches one address reads `Watched address` instead, with no path. Select the QR code to enlarge it.
+
+    Gerfaut writes the address in groups of four characters, so you can compare it with your signing device one group at a time. The copied address has no spaces.
   </Step>
   <Step title="Select Copy address">
     The button reads `Copied` for a moment.
@@ -29,15 +31,19 @@ Verify the address on your signing device before you share it. A compromised pho
 <Tabs>
   <Tab title="Android">
     <Frame caption="Receive shows the next unused address, its QR code and the reminder to verify it on the signing device.">
-      <img src="/images/android/receive.webp" alt="The Receive screen on Android: the QR code, the derivation path, the next unused address, Copy address, Next address and New address, the notes and the External address list with Used pills." width="360" />
+      <img src="/images/android/receive.webp" alt="The Receive screen on Android: the Unused addresses only switch, the QR code, the derivation path, the next unused address in groups of four characters, a note that the address may have been shown before, Copy address, Next address and New address, the warning to verify on a signing device, and a note that counts the addresses used for more than one payment." width="360" />
     </Frame>
   </Tab>
   <Tab title="Desktop">
     <Frame caption="Receiving means sharing an address Gerfaut derived, after checking it against the signing device.">
-      <img src="/images/desktop/receive.webp" alt="The Receive page on desktop: the QR code, the next unused address at index 36 with its derivation path, the Copy address, Next address and New address buttons, a note that the address may have been shown before, the warning to verify on a signing device, and the External and Change address tables." />
+      <img src="/images/desktop/receive.webp" alt="The Receive page on desktop: the Unused addresses only switch, the QR code, the next unused address at index 36 in groups of four characters with its derivation path, a note that the address may have been shown before, the Copy address, Next address and New address buttons, the warning to verify on a signing device, a note that counts the addresses used for more than one payment, and the External address table with its Used and Reused marks." />
     </Frame>
   </Tab>
 </Tabs>
+
+<Note>
+Sync a new wallet before you share its first address. Until then, the page reads `This wallet has not synced yet, so this address may already have been used. Sync before you share it.`
+</Note>
 
 ## Skip to another address
 
@@ -74,4 +80,18 @@ That happens when Gerfaut showed the address from any button of the page, even b
 
 Two cards follow: `External` for receive addresses and `Change` for the change of outgoing transactions. Each row shows the index, the address, a `Used` or `Fresh` pill and the balance on it. Select **Show all** to see more than five rows, up to the first 200 addresses.
 
+To list only the addresses no transaction has reached, turn on the `Unused addresses only` switch at the top of the page, next to the title on desktop and above the QR code on Android. The cards then keep their `Fresh` rows, and a card with none left reads `Every address in this list has been used.` The switch is off by default and applies to every wallet. Gerfaut remembers it after you close and reopen the app.
+
 A wallet that watches one address has a single `Watched address` card instead. See [Watch an address](/wallets/watch-an-address#know-what-an-address-cannot-do).
+
+## Find the reused addresses
+
+Gerfaut marks an address `Reused` once two transactions or more paid it. Anyone who knows the address can link those payments together. Your bitcoin is not at risk, and anyone can pay an old address without asking you.
+
+A note above the cards gives the number of reused addresses, change included. Select **Show them** (**Show it** for a single one) to list only those, then **Back to the list** to come back. The same mark shows on the [coins](/everyday-use/utxos) and in the [transactions](/everyday-use/transaction-details) of the wallet.
+
+<Tip>
+Give a new address for each payment to keep the next ones apart.
+</Tip>
+
+A wallet that watches one address has no mark. A line gives the number of transactions that paid the address instead, among those Gerfaut loaded.

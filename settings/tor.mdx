@@ -53,7 +53,7 @@ Gerfaut reaches a backend whose address ends in `.onion` through Tor, and the pu
 <Tabs>
   <Tab title="Android">
     <Frame caption="The card shows the built-in Tor starting, then says which Tor answered.">
-      <video autoPlay muted loop playsInline preload="metadata" className="phone-video" src="/videos/settings/test-tor-android.mp4" aria-label="Testing Tor on Android: Built-in, Test the connection, Connecting, the start of the built-in Tor with its percentage, then Connections go through the built-in Tor and Reached through the built-in Tor." />
+      <video autoPlay muted loop playsInline preload="metadata" className="phone-video" src="/videos/settings/test-tor-android.mp4" aria-label="Testing Tor on Android: Built-in, Test the connection, Connecting, the start of the built-in Tor with its percentage, then Reached through the built-in Tor." />
     </Frame>
   </Tab>
   <Tab title="Desktop">
@@ -72,13 +72,13 @@ Gerfaut shows whether its connections go through Tor right now. It reads what th
     A pill beside the Gerfaut logo at the top of the home screen shows the state. Select it to open **Settings** > **Network**.
   </Tab>
   <Tab title="Desktop">
-    A row at the foot of the sidebar shows the state. Select it to open **Settings** > **Network**. With the sidebar folded, the row shows its icon alone, and its tooltip gives the state.
+    A line at the bottom of the sidebar shows the state, followed by the date of the last sync. Select the state to open **Settings** > **Network**. With the sidebar collapsed, a shield marked `Tor` takes its place, and its tooltip gives the state.
   </Tab>
 </Tabs>
 
 - **`Tor on`:** The connections go through Tor.
 - **`Tor 40%` or `Connecting to Tor… 40%`:** Tor is starting, with the percentage so far. Android shows the first form and desktop the second.
-- **`Tor failed`:** Tor did not start or does not answer. The `Tor` card gives the reason.
+- **`Tor failed`:** Tor did not start or does not answer. The `Tor` card gives the reason, then `No sync, broadcast, price or update check goes out without Tor.`
 - **`Tor not started`:** Gerfaut needs Tor and starts it with the next sync.
 - **`Tor off`:** Your server is reached directly, without Tor.
 
@@ -88,7 +88,7 @@ The `Tor` card says the same in a sentence, such as `Connections go through the 
 
 With a `.onion` backend, or the public servers through Tor, Gerfaut sends these requests through Tor too, and never around it:
 
-- **Update check:** It goes through Tor as soon as one of your backends goes through Tor. When Tor cannot be reached, Gerfaut sends nothing. The daily check never starts Tor for itself and waits for a Tor that already runs, such as the built-in one once a sync or Live started it. Until then, it tries again each time you come back to Gerfaut on Android, and at each unlock or within the hour on desktop.
+- **Update check:** It goes through Tor as soon as one of your backends goes through Tor. When Tor cannot be reached, Gerfaut sends nothing. The daily check never starts Tor for itself and waits for a Tor that already runs, such as the built-in one once a sync or Live started it. Until then, it tries again each time you come back to Gerfaut on Android or, if its notification is on, in the background, and at each unlock or within the hour on desktop.
 - **Notifications:** The live connection goes through Tor, to the backend itself or to the `.onion` address of the public server.
 - **Price:** The fiat value, and the price chart on desktop, go through Tor as soon as one of your backends goes through Tor. When Tor cannot be reached, the price line reads `Tor is not available, so no price was asked.` Amounts then show without fiat.
 - **Price widget on Android:** It never starts Tor for the price alone. While Gerfaut is closed, it fetches the price only through a Tor that already runs, such as the built-in one a sync started, or Orbot under `System Tor`. Otherwise it keeps the last price, with its date.
